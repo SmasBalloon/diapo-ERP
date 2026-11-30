@@ -1,0 +1,18 @@
+import { Slide } from '@revealjs/react'
+
+export default function Element() {
+    return (
+        <Slide>
+            <h2>Sommaire</h2>
+            <ol className="toc">
+                <li>Qu'est-ce qu'un ERP ?</li>
+                <li>Pourquoi un ERP ?</li>
+                <li>Les modules principaux</li>
+                <li>Avantages et limites</li>
+                <li>Le marché</li>
+                <li>Mettre en place un ERP</li>
+                <li>Tendances</li>
+            </ol>
+        </Slide>
+    )
+}

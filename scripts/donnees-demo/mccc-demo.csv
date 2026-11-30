@@ -1,0 +1,5 @@
+﻿Département;Année Universitaire;Type;Code;Code Apogée;Intitulé;Semestre;CM (h);TD (h);TP (h);Projet (h);DS (h);DS TP (h);Coef UE1 - Réaliser;Coef UE2 - Optimiser;Coef UE3 - Administrer
+Informatique;2026-2027;Ressource;R1.01;DEMO101;Initiation au développement;1;10;20;30;0;4;2;21;0;0
+Informatique;2026-2027;Ressource;R1.02;DEMO102;Développement d'interfaces web;1;6;10;24;0;2;0;12;0;0
+Informatique;2026-2027;Ressource;R1.03;DEMO103;Introduction à l'architecture des ordinateurs;1;8;12;10;0;2;0;0;0;10
+Informatique;2026-2027;SAÉ;SAÉ1.01;DEMOS101;Implémentation d'un besoin client;1;0;0;10;20;0;0;40;0;0

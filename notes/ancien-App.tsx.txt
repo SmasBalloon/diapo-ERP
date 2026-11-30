@@ -1,0 +1,209 @@
+import { Deck, Slide, Fragment } from '@revealjs/react';
+import 'reveal.js/reveal.css';
+import 'reveal.js/theme/black.css';
+import Element from './page/element'
+
+const modules = [
+  { icon: '💰', name: 'Finance & Comptabilité', desc: 'Grand livre, factures, trésorerie' },
+  { icon: '🛒', name: 'Achats', desc: 'Fournisseurs, commandes, réceptions' },
+  { icon: '📦', name: 'Stocks & Logistique', desc: 'Inventaire, entrepôts, expéditions' },
+  { icon: '🏭', name: 'Production', desc: 'Nomenclatures, ordres de fabrication' },
+  { icon: '🤝', name: 'Ventes & CRM', desc: 'Devis, commandes, relation client' },
+  { icon: '👥', name: 'Ressources humaines', desc: 'Paie, congés, recrutement' },
+];
+
+const editors = [
+  { name: 'SAP S/4HANA', target: 'Grands groupes' },
+  { name: 'Oracle NetSuite', target: 'ETI / international' },
+  { name: 'Microsoft Dynamics 365', target: 'PME → grands comptes' },
+  { name: 'Sage', target: 'TPE / PME' },
+  { name: 'Odoo', target: 'Open source, PME' },
+  { name: 'Cegid', target: 'PME françaises' },
+];
+
+const steps = [
+  'Analyse des besoins',
+  'Choix de la solution',
+  'Paramétrage',
+  'Migration des données',
+  'Formation',
+  'Mise en production',
+];
+
+function App() {
+  return (
+    <Deck
+      config={{
+        width: 1280,
+        height: 720,
+        hash: true,
+        controls: true,
+        progress: true,
+        slideNumber: 'c/t',
+        transition: 'slide',
+      }}
+    >
+      {/* 1. Titre */}
+      <Slide backgroundGradient="linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%)">
+        <p className="kicker">Présentation</p>
+        <h1>Les ERP</h1>
+        <h3 className="muted">Le système nerveux de l'entreprise</h3>
+      </Slide>
+
+      {/* 2. Sommaire */}
+      <Element/>
+
+      {/* 3. Définition */}
+      <Slide>
+        <h2>Qu'est-ce qu'un ERP ?</h2>
+        <p>
+          <strong className="accent">E</strong>nterprise <strong className="accent">R</strong>esource{' '}
+          <strong className="accent">P</strong>lanning
+        </p>
+        <p className="muted">En français : <em>Progiciel de Gestion Intégré</em> (PGI)</p>
+        <Fragment as="div" className="card mt-10">
+          Un logiciel unique qui centralise l'ensemble des processus de l'entreprise
+          autour d'une <strong className="accent">base de données commune</strong>.
+        </Fragment>
+      </Slide>
+
+      {/* 4. Avant / après */}
+      <Slide>
+        <h2>Pourquoi un ERP ?</h2>
+        <div className="grid grid-cols-2 gap-10 mt-8 text-left">
+          <div className="card bad">
+            <h4>❌ Sans ERP</h4>
+            <ul>
+              <li>Un logiciel par service</li>
+              <li>Données en double</li>
+              <li>Ressaisies et erreurs</li>
+              <li>Aucune vision globale</li>
+            </ul>
+          </div>
+          <Fragment as="div" className="card good">
+            <h4>✅ Avec ERP</h4>
+            <ul>
+              <li>Un seul outil partagé</li>
+              <li>Une donnée unique</li>
+              <li>Mise à jour en temps réel</li>
+              <li>Pilotage de toute l'activité</li>
+            </ul>
+          </Fragment>
+        </div>
+      </Slide>
+
+      {/* 5. Modules */}
+      <Slide>
+        <h2>Les modules principaux</h2>
+        <div className="grid grid-cols-3 gap-6 mt-8">
+          {modules.map((m) => (
+            <Fragment key={m.name} as="div" animation="fade-up" className="card module">
+              <div className="icon">{m.icon}</div>
+              <div className="name">{m.name}</div>
+              <div className="desc">{m.desc}</div>
+            </Fragment>
+          ))}
+        </div>
+      </Slide>
+
+      {/* 6. Fonctionnement */}
+      <Slide>
+        <h2>Comment ça marche ?</h2>
+        <div className="hub mt-6">
+          <div className="hub-center">Base de données unique</div>
+          {modules.map((m, i) => (
+            <div key={m.name} className={`hub-node n${i}`}>
+              {m.icon} {m.name.split(' ')[0]}
+            </div>
+          ))}
+        </div>
+        <p className="small muted">
+          Une commande client met à jour automatiquement le stock, la production et la comptabilité.
+        </p>
+      </Slide>
+
+      {/* 7. Avantages / limites */}
+      <Slide>
+        <h2>Avantages et limites</h2>
+        <div className="grid grid-cols-2 gap-10 mt-8 text-left">
+          <div className="card good">
+            <h4>👍 Avantages</h4>
+            <ul>
+              <li>Gain de productivité</li>
+              <li>Fiabilité des données</li>
+              <li>Meilleure prise de décision</li>
+              <li>Traçabilité et conformité</li>
+            </ul>
+          </div>
+          <Fragment as="div" className="card bad">
+            <h4>👎 Limites</h4>
+            <ul>
+              <li>Coût élevé (licences, intégration)</li>
+              <li>Projet long et complexe</li>
+              <li>Résistance au changement</li>
+              <li>Dépendance à l'éditeur</li>
+            </ul>
+          </Fragment>
+        </div>
+      </Slide>
+
+      {/* 8. Marché */}
+      <Slide>
+        <h2>Les principaux éditeurs</h2>
+        <div className="grid grid-cols-3 gap-6 mt-8">
+          {editors.map((e) => (
+            <div key={e.name} className="card editor">
+              <div className="name">{e.name}</div>
+              <div className="desc">{e.target}</div>
+            </div>
+          ))}
+        </div>
+      </Slide>
+
+      {/* 9. Mise en place */}
+      <Slide>
+        <h2>Mettre en place un ERP</h2>
+        <div className="timeline mt-12">
+          {steps.map((s, i) => (
+            <Fragment key={s} as="div" animation="fade-up" className="step">
+              <div className="dot">{i + 1}</div>
+              <div className="label">{s}</div>
+            </Fragment>
+          ))}
+        </div>
+        <p className="small muted mt-12">Durée typique : de quelques mois à plus d'un an.</p>
+      </Slide>
+
+      {/* 10. Tendances */}
+      <Slide>
+        <h2>Tendances</h2>
+        <ul className="big-list">
+          <Fragment as="li">☁️ <strong>Cloud / SaaS</strong> — abonnement, pas d'infrastructure</Fragment>
+          <Fragment as="li">🤖 <strong>Intelligence artificielle</strong> — prévisions, automatisation</Fragment>
+          <Fragment as="li">📱 <strong>Mobilité</strong> — accès partout, sur tous les appareils</Fragment>
+          <Fragment as="li">🔌 <strong>Ouverture</strong> — API et connecteurs vers d'autres outils</Fragment>
+        </ul>
+      </Slide>
+
+      {/* 11. Conclusion */}
+      <Slide>
+        <h2>Conclusion</h2>
+        <div className="card mt-8">
+          L'ERP est un <strong className="accent">outil stratégique</strong> : il unifie les données,
+          fluidifie les processus et aide à décider.
+        </div>
+        <Fragment as="p" className="muted mt-8">
+          Sa réussite dépend autant de l'accompagnement humain que de la technique.
+        </Fragment>
+      </Slide>
+
+      {/* 12. Questions */}
+      <Slide backgroundGradient="linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%)">
+        <h1>Merci !</h1>
+        <h3 className="muted">Des questions ?</h3>
+      </Slide>
+    </Deck>
+  );
+}
+
+export default App;

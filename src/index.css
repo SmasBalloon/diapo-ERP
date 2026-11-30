@@ -1,0 +1,148 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/700.css";
+
+/* =========================================================================
+   Charte — reprise de l'application IUT-Xpress (erp_front/src/assets/css/main.css)
+   et de la maquette Claude Design (dégradé bordeaux → orange).
+   Canevas reveal : 1280 × 720. Texte >= 24 px partout (vidéoprojecteur).
+   ========================================================================= */
+:root {
+  --brand: #b51621;
+  --brand-dark: #96111a;
+  --brand-deep: #5c0f16;
+  --orange: #d47200;
+  --ink: #1f1e1d;
+  --ink-muted: #4a4845;
+  --paper: #faf9f5;
+  --panel: #ffffff;
+  --line: #d9d5cc;
+  --line-soft: #ebe8e1;
+  /* Séries des 3 projets — validées (dataviz validate_palette.js, light, all pairs : PASS) */
+  --p-xpress: #b51621;
+  --p-gest: #2a7bd0;
+  --p-sync: #5e9c2a;
+  --ok: #2e7d32;
+  --ko: #c62828;
+  --grad: linear-gradient(120deg, #7a0d16 0%, #b51621 45%, #d47200 100%);
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html, body, #root, .reveal { width: 100%; height: 100%; }
+body { background: var(--paper); }
+
+.reveal {
+  font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  font-size: 28px;
+  color: var(--ink);
+  background: var(--paper);
+}
+.reveal .slides { text-align: left; }
+.reveal .slides section { height: 100%; padding: 0 !important; }
+.reveal .slides section > .frame { text-align: left; position: absolute; inset: 0; padding: 44px 64px 40px; display: flex; flex-direction: column; }
+
+/* Bandeau de marque en haut de chaque diapo de contenu */
+.reveal .slides section > .frame::before {
+  content: ""; position: absolute; left: 0; top: 0; right: 0; height: 8px; background: var(--grad);
+}
+
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: inherit; color: var(--ink); text-transform: none; margin: 0; letter-spacing: -0.02em; }
+.reveal h1 { font-size: 76px; font-weight: 800; line-height: 1.02; }
+.reveal h2 { font-size: 46px; font-weight: 800; line-height: 1.1; }
+.reveal h3 { font-size: 32px; font-weight: 700; }
+.reveal p { margin: 0; line-height: 1.35; }
+.reveal ul { margin: 0; }
+.reveal code, .reveal .mono { font-family: var(--mono); font-size: 0.86em; }
+
+.kicker { font-size: 24px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); margin-bottom: 6px; }
+.subtitle { font-size: 28px; color: var(--ink-muted); margin-top: 10px; }
+.muted { color: var(--ink-muted); }
+.accent { color: var(--brand); }
+.small { font-size: 24px; }
+.body { flex: 1; min-height: 0; margin-top: 22px; position: relative; }
+.source { position: absolute; left: 64px; bottom: 12px; font-size: 24px; color: #7a766f; }
+
+/* Diapos pleine couleur (titre, intertitres, questions) */
+.hero { position: absolute; inset: 0; background: var(--grad); color: #fff; padding: 72px 88px; display: flex; flex-direction: column; justify-content: center; }
+.hero h1, .hero h2, .hero h3 { color: #fff; }
+.hero .kicker { color: #ffd9a8; }
+.hero .subtitle { color: #ffe9e6; }
+
+/* Cartes */
+.card { background: var(--panel); border: 2px solid var(--line-soft); border-radius: 18px; padding: 22px 26px; box-shadow: 0 6px 18px rgba(60, 20, 10, 0.06); }
+.card h3 { font-size: 30px; margin-bottom: 8px; }
+.card p, .card li { font-size: 24px; line-height: 1.35; }
+.card ul { padding-left: 1.1em; list-style: disc; }
+.card li::marker { color: var(--orange); }
+.card li { margin: 4px 0; }
+.card.brand { border-color: var(--brand); }
+.chip { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 4px 14px; font-size: 24px; font-weight: 700; background: var(--line-soft); color: var(--ink); }
+.chip.brand { background: #fbe6e7; color: var(--brand-dark); }
+.chip.ok { background: #e6f2e7; color: #1b5e20; }
+.chip.warn { background: #fff0dc; color: #8a4500; }
+.chip.ko { background: #fde8e8; color: #9b1c1c; }
+.dot { display: inline-block; width: 18px; height: 18px; border-radius: 50%; flex: none; }
+
+.todo { display: inline-block; background: #fff3c4; color: #6b4e00; border: 2px dashed #c79a00; border-radius: 10px; padding: 4px 12px; font-size: 24px; font-weight: 700; }
+
+/* ===== SVG : typographie commune ===== */
+.reveal svg { fill: var(--ink); }
+.reveal svg text { font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif; }
+.reveal svg .t-mono { font-family: var(--mono); }
+.reveal svg .t-muted { fill: var(--ink-muted); }
+.reveal svg .t-white { fill: #fff; }
+
+/* ===== Fragments animés (classe .custom : visibilité gérée ici) ===== */
+.reveal .fragment { transition: opacity .45s ease, transform .45s ease, visibility .45s; }
+
+/* Apparition en fondu + légère montée */
+.reveal .fragment.rise { transform: translateY(14px); }
+.reveal .fragment.rise.visible { transform: none; }
+
+/* Barres horizontales qui se remplissent */
+.reveal .grow-x .bar { transform: scaleX(0); transform-box: fill-box; transform-origin: left center; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+.reveal .grow-x.visible .bar { transform: scaleX(1); }
+.reveal .grow-x .bar:nth-of-type(2) { transition-delay: .12s; }
+.reveal .grow-x .bar:nth-of-type(3) { transition-delay: .24s; }
+
+/* Barres verticales qui montent */
+.reveal .grow-y .bar { transform: scaleY(0); transform-box: fill-box; transform-origin: center bottom; transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.reveal .grow-y.visible .bar { transform: scaleY(1); }
+
+/* Tracé qui se dessine (pathLength=1 sur l'élément) */
+.reveal .draw .stroke { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s ease; }
+.reveal .draw.visible .stroke { stroke-dashoffset: 0; }
+
+/* Polygone du radar qui se déploie depuis le centre */
+.reveal .radar-poly { transform: scale(0); transform-box: view-box; transition: transform .9s cubic-bezier(.2,.8,.2,1), opacity .5s; }
+.reveal .fragment.visible .radar-poly, .reveal .radar-poly.static { transform: scale(1); }
+
+/* Flux qui circule le long d'une flèche */
+@keyframes flow { to { stroke-dashoffset: -24; } }
+.reveal .flowing { stroke-dasharray: 8 16; animation: flow 1s linear infinite; }
+
+/* Mise en évidence (pulsation douce) */
+@keyframes pulse { 0%, 100% { opacity: .0; } 50% { opacity: .9; } }
+
+/* Diapo "present" uniquement : évite de lancer les animations hors écran */
+.reveal .slides section:not(.present) .anim-on-present { animation: none !important; }
+
+/* Vidéo / GIF */
+.media { border-radius: 14px; border: 2px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,.12); background: #fff; }
+.placeholder-media { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border: 3px dashed #c79a00; border-radius: 14px; background: #fffbea; color: #6b4e00; font-size: 24px; font-weight: 700; text-align: center; padding: 20px; }
+
+/* Contrôles reveal aux couleurs de la charte */
+.reveal .controls { color: var(--brand); }
+.reveal .progress { color: var(--brand); height: 6px; }
+.reveal .slide-number { background: transparent; color: #7a766f; font-family: inherit; font-size: 24px; right: 18px; bottom: 12px; }
+
+/* Projet écarté : s'estompe */
+.reveal .fragment.custom.fade-elim.visible { opacity: .28; filter: grayscale(1); }
+.reveal .fragment.custom.fade-legend { opacity: .25; }
+.reveal .fragment.custom.fade-legend.visible { opacity: 1; }
+/* Halo autour du texte SVG posé sur des traits */
+.reveal svg text.halo { paint-order: stroke; stroke: #faf9f5; stroke-width: 7px; stroke-linejoin: round; }
+/* Kanban : les cartes glissent dans « Done » */
+.reveal .kanban-fill .kcard { opacity: 0; transform: translateX(-60px); transition: opacity .5s, transform .6s cubic-bezier(.2,.7,.2,1); }
+.reveal .kanban-fill.visible .kcard { opacity: 1; transform: none; }
