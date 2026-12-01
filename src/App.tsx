@@ -6,9 +6,9 @@ import { Frame, Media } from './components/Frame';
 import Funnel from './diagrams/Funnel';
 import Bars from './diagrams/Bars';
 import Radar from './diagrams/Radar';
-import Architecture from './diagrams/Architecture';
+import Pipeline from './diagrams/Pipeline';
+import BeforeAfterTable from './components/BeforeAfterTable';
 import AuthSequence from './diagrams/AuthSequence';
-import Permissions from './diagrams/Permissions';
 import Mcd from './diagrams/Mcd';
 import Timeline from './diagrams/Timeline';
 import Kanban from './diagrams/Kanban';
@@ -77,11 +77,6 @@ SOURCES : sujet SAE ; dépôts SAE-BUT-3-ERP (IUT-Xpress, IUT-Xpress-A, IUT-Xpre
 `}>
         <Frame kicker="Contexte" title="Un ERP pour l'IUT, à partir de l'existant">
           <div style={{ display: 'flex', gap: 14, marginBottom: 16, alignItems: 'center' }}>
-            <span className="chip brand">Fiches ressources</span>
-            <span className="chip brand">MCCC</span>
-            <span className="chip brand">SAE · compétences</span>
-            <span className="chip brand">Droits</span>
-            <span className="small muted" style={{ marginLeft: 'auto' }}>2 équipes × 5 · 1 produit</span>
           </div>
           <Funnel mode="context" />
         </Frame>
@@ -94,30 +89,23 @@ ORATEUR : Adam · 1:30 (cumul 4:30)
 • [clic] Le Super-Admin a tous les droits : c'est codé en dur pour le rôle n° 1. Il gère les rôles, les permissions et la sauvegarde de la base.
 • [clic] L'Administrateur (scolarité / département) gère par défaut les IUT, départements, parcours, étudiants et stages.
 • [clic] Professeur et Vacataire n'ont aucun droit par défaut : c'est l'administrateur qui les coche. Le droit de remplir une fiche ressource dépend aussi du lien entre l'enseignant et la ressource (note organisationnelle, enseignant référent).
-• Le GIF à droite : connexion test de l'admin (5 tuiles), puis de l'enseignant (2 tuiles seulement).
 • Ce découpage nous a guidés : le cœur du produit, ce sont des droits configurables, pas des rôles figés. Les rôles sont des exemples de départ ; chaque IUT peut en créer.
 SOURCES : erp_back/.../loaders/RoleLoader.java ; PermissionService.hasPrivilege (rôle id 1) ; commits krousseau19 du 13/11 (accès aux fiches par note organisationnelle).
 `}>
         <Frame kicker="Analyse" title="Qui utilise l'ERP ?">
-          <div style={{ display: 'grid', gridTemplateColumns: '440px 1fr', gap: 28, alignItems: 'start' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               <Fragment as="div" className="card brand" animation="fade-up" style={{ padding: '14px 22px' }}>
-                <h3>Super-Admin</h3>
+                <h3>Responsable Qualité</h3>
                 <p>tous les droits · rôles · sauvegarde</p>
               </Fragment>
               <Fragment as="div" className="card" animation="fade-up" style={{ padding: '14px 22px' }}>
-                <h3>Administrateur</h3>
-                <p>IUT · départements · parcours · étudiants · stages</p>
+                <h3>Chefs de départements</h3>
+                <p>tous les droits · rôles · sauvegarde · Notes Organisationnel · sur son département</p>
               </Fragment>
               <Fragment as="div" className="card" animation="fade-up" style={{ padding: '14px 22px' }}>
-                <h3>Professeur · Vacataire</h3>
-                <p>droits cochés par l'admin + fiches des ressources dont il est référent</p>
+                <h3>Professeurs · Vacataires</h3>
+                <p>étudiants · stages · Tutorat · Fiches ressources</p>
               </Fragment>
-            </div>
-            <div>
-              <Media src="/assets/gif/connexion-roles.gif" label="GIF connexion admin puis enseignant" width={660} height={371} />
-              <p className="small muted" style={{ marginTop: 10 }}>Même application, accueil différent selon le rôle</p>
-            </div>
           </div>
         </Frame>
       </Slide>
@@ -135,35 +123,31 @@ ORATEUR : Adam · 1:30 (cumul 6:00)
 SOURCES : sources/maquette/MCCC – Équipe pédagogique par UE.html (Claude Design) ; entité OrganisationalNote (teacher, resource, isManager).
 `}>
         <Frame kicker="Analyse · maquettage" title="De la maquette à l'écran">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 26 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, height: '100%', alignContent: 'center', margin: '0 -36px' }}>
             <div>
               <span className="chip" style={{ marginBottom: 10 }}>Maquette · Claude Design</span>
-              <img className="media" src="/assets/maquettes/mccc-equipe-ue.png" alt="Maquette Claude Design : notes organisationnelles" style={{ width: '100%', height: 300, objectFit: 'cover', objectPosition: 'top left' }} />
+              <img className="media" src="/assets/maquettes/mccc-equipe-ue.png" alt="Maquette Claude Design : notes organisationnelles" style={{ width: '100%', height: 430, objectFit: 'cover', objectPosition: 'top left' }} />
             </div>
             <Fragment as="div" animation="fade-up">
               <span className="chip ok" style={{ marginBottom: 10 }}>Écran réalisé</span>
-              <Media src="/assets/captures/notes-organisationnelles.png" label="capture de l'écran réalisé" width={560} height={300} />
+              <Media src="/assets/captures/notes-organisationnelles.png" label="capture de l'écran réalisé" width={602} height={430} />
             </Fragment>
-          </div>
-          <div style={{ display: 'flex', gap: 16, marginTop: 22 }}>
-            <Fragment as="div" className="card" animation="fade-up" style={{ flex: 1, padding: '12px 18px' }}><p><strong>Un référent</strong> par ressource</p></Fragment>
-            <Fragment as="div" className="card" animation="fade-up" style={{ flex: 1, padding: '12px 18px' }}><p><strong>Filtres</strong> UE · ressource · enseignant</p></Fragment>
-            <Fragment as="div" className="card" animation="fade-up" style={{ flex: 1, padding: '12px 18px' }}><p><strong>UE → ressource → équipe</strong></p></Fragment>
           </div>
         </Frame>
       </Slide>
 
-      {/* 4b ─ Fiche ressource */}
+      {/* 4b ─ Mise en production : CI/CD + Docker */}
       <Slide notes={n`
 ORATEUR : Adam · 0:30 (cumul 6:30)
-• Le besoin central, ce sont les fiches ressources. L'enseignant référent saisit ses heures de CM, TD et TP, puis le contenu pédagogique et son bilan. L'administration valide ensuite la fiche et l'exporte en PDF.
-• C'est ce parcours qu'on déroulera en entier dans la démonstration.
-SOURCE : enregistrement de l'application (profil dev, base de démo, MCCC fictive).
+• Le besoin central, c'est la mise en production et la fiabilisation : l'application existe déjà, il faut qu'elle tourne en conditions réelles à l'IUT et qu'on puisse s'y fier.
+• [clic] La CI (GitHub Actions) tourne à chaque push ou pull request sur master et dev : côté back, les tests Gradle avec couverture JaCoCo puis une analyse SonarQube ; côté front, le lint et le build.
+• [clic] La CD ne part que sur master, et seulement si la CI est verte : elle construit deux images Docker (front et back), les pousse sur le registre GitHub (ghcr.io), puis un runner installé sur le VPS fait docker compose pull et up.
+• [clic] Sur le VPS, quatre conteneurs dans un même réseau : une passerelle nginx en HTTPS, qui envoie « / » vers le front (le build Vue servi par nginx) et « /api » et « /login/cas » vers le back Spring Boot sur le port 3000 ; le back attend que MariaDB soit prête (healthcheck), et les données sont dans un volume.
+• Fiabiliser, c'est aussi durcir cette chaîne : aujourd'hui les tests et le lint sont en continue-on-error, donc un test cassé ne bloque pas encore le déploiement.
+SOURCES : .github/workflows/ci.yml et cd.yml ; docker-compose.yml ; nginx/default.conf ; erp_front/Dockerfile ; erp_back/Dockerfile (dépôt IUT-Xpress-A).
 `}>
-        <Frame kicker="Analyse · besoin central" title="La fiche ressource, au cœur de l'ERP">
-          <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <Media src="/assets/gif/fiche-ressource.gif" label="GIF remplissage d'une fiche ressource" width={880} height={495} />
-          </div>
+        <Frame kicker="Analyse · besoin central" title="Mettre en production et fiabiliser">
+          <Pipeline />
         </Frame>
       </Slide>
 
@@ -279,19 +263,43 @@ SOURCES : comptage dans erp_back/src/test (30/11) vs nbillaud1/sae_erp ; capture
         </Frame>
       </Slide>
 
-      {/* 10 ─ Architecture */}
+      {/* 10 ─ Architecture : avant / après */}
       <Slide notes={n`
 ORATEUR : Hugo · 1:30 (cumul 15:30)
-• [clic] Côté client : le navigateur charge le front Vue 3, construit avec Vite. On a ajouté Tailwind et commencé à passer en TypeScript.
-• [clic] Le front appelle une API REST en JSON avec axios. L'authentification passe par un cookie qui contient un JWT. Le back est en Spring Boot 3.5 sur Java 17, découpé classiquement : Controller → Service → Repository.
-• [clic] Les données passent par JPA/Hibernate vers MariaDB 11.4, lancée dans un conteneur Docker.
-• [clic] Une requête descend toutes les couches…
-• [clic] … et la réponse remonte en JSON.
-Ordres de grandeur : ${EVOLUTION.controllersNow} controllers, 43 services, 42 repositories, ${EVOLUTION.entitiesNow} entités, 70 DTO, ${EVOLUTION.vueNow} composants Vue.
-SOURCES : erp_front/package.json, erp_back/build.gradle, docker-compose.yml, arborescence erp_back/src/main/java (30/11).
+• À gauche, ce qui existait quand on a repris IUT-Xpress en septembre : le cœur pédagogique (fiches ressources avec export PDF, MCCC, SAE, compétences), les enseignants et leurs heures, les rôles avec des permissions configurables, la connexion CAS avec un JWT et les mails automatiques. Techniquement : ${EVOLUTION.controllersBefore} controllers, ${EVOLUTION.entitiesBefore} entités et un seul test.
+• [clic] À droite, ce qui a été ajouté depuis par les deux équipes : la structure de l'IUT (IUT, départements, parcours, groupes), la gestion des étudiants (stages, tutorat, aménagements), les statuts et notes organisationnelles des enseignants, le pilotage du département (TAC, organigramme, outils, matériel, partenariats), et des outils d'administration (import CSV, journal, sauvegarde et restauration de la base).
+• Côté technique : Tailwind et début de TypeScript au front, ${EVOLUTION.testsNow} tests au back, la CI/CD et le déploiement Docker complet qu'on a vus plus tôt.
+• L'architecture elle-même n'a pas changé : Vue 3 → API REST → Spring Boot (Controller → Service → Repository) → MariaDB. Aujourd'hui : ${EVOLUTION.controllersNow} controllers, ${EVOLUTION.entitiesNow} entités, ${EVOLUTION.vueNow} composants Vue.
+SOURCES : comparaison nbillaud1/sae_erp (03/09) et fork IUT-Xpress-A (controllers et entités de erp_back, package.json, .github/workflows) ; ajouts des équipes A + N.
 `}>
-        <Frame kicker="Architecture" title="Une architecture en couches classique">
-          <Architecture />
+        <Frame kicker="Architecture" title="Ce qui existait, ce qu'on a ajouté">
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: 28, alignItems: 'start' }}>
+            <BeforeAfterTable
+              head="À la reprise · sept. 2026"
+              tone="before"
+              rows={[
+                ['Pédagogie', 'fiches ressources + PDF · MCCC · SAE · compétences'],
+                ['Enseignants', 'liste · heures CM / TD / TP'],
+                ['Droits', 'rôles + permissions configurables'],
+                ['Connexion', 'CAS université + JWT · mails auto'],
+                ['Technique', `${EVOLUTION.controllersBefore} controllers · ${EVOLUTION.entitiesBefore} entités · ${EVOLUTION.testsBefore} test`],
+              ]}
+            />
+            <Fragment as="div" animation="fade-up">
+              <BeforeAfterTable
+                head="Ajouté depuis · équipes A"
+                tone="after"
+                rows={[
+                  ['Étudiants', 'tutorat'],
+                  ['Enseignants', 'statuts · notes organisationnelles'],
+                  ['Pilotage', 'TAC · organigramme · outils · matériel · partenariats'],
+                  ['Admin', 'sauvegarde BDD · import/export CSV · MCCC'],
+                  ['Structure', 'Page Erreur 404,403 · Page Help · Refacto Graphique'],
+                  ['Technique', `${EVOLUTION.testsNow} tests · CI/CD · Docker · Tailwind · SonarQube`],
+                ]}
+              />
+            </Fragment>
+          </div>
         </Frame>
       </Slide>
 
@@ -314,26 +322,10 @@ SOURCES : services/api.js (connectWithCas), CasSecurityConfig.java, CasUserProvi
         </Frame>
       </Slide>
 
-      {/* 12 ─ Permissions */}
-      <Slide notes={n`
-ORATEUR : Anton · 1:30 (cumul 18:30)
-C'est le point fort qui nous a fait choisir IUT-Xpress.
-• Un utilisateur a un rôle ; un rôle a une liste de bits, et chaque bit correspond à une permission. Il y en a ${EVOLUTION.permissions} aujourd'hui.
-• [clic] Par exemple, l'admin coche « MCCC » et « Fiches ressources » pour le rôle Professeur…
-• [clic] … et seuls ces menus apparaissent. Les routes du front sont gardées, et côté back, ${EVOLUTION.preAuthorize} annotations @PreAuthorize vérifient la même permission.
-• [clic] Si l'admin coche une permission de plus, le menu apparaît, sans toucher au code. On le verra dans la démo.
-• [clic] Chez Syncadia, les droits sont des numéros écrits en dur dans le code : ajouter un droit demande un développeur.
-L'exemple de configuration est illustratif : par défaut, Professeur n'a aucun bit, l'admin les coche.
-SOURCES : PermissionDefinitionLoader.java (index réels), PermissionService.hasPrivilege, SecurityService, erp_front/src/index.js (router.beforeEach), Syncadia Front/src/pages/multi_access_right_dashboard.vue:55-58.
-`}>
-        <Frame kicker="Architecture · permissions" title="Des droits configurables, pas des rôles figés">
-          <Permissions />
-        </Frame>
-      </Slide>
-
       {/* 12b ─ Permissions en vrai */}
       <Slide notes={n`
-ORATEUR : Anton · 0:30 (cumul 19:00)
+ORATEUR : Anton · 1:00 (cumul 18:00)
+• C'est le point fort qui nous a fait choisir IUT-Xpress : un rôle porte une liste de permissions (${EVOLUTION.permissions} aujourd'hui), vérifiées côté front (routes gardées) et côté back (${EVOLUTION.preAuthorize} @PreAuthorize).
 • En vrai : l'administrateur ouvre le rôle Professeur, active « Gestion des SAE » et enregistre. L'enseignant se reconnecte, et une nouvelle tuile « Contenu UE » apparaît. On n'a pas touché au code et on n'a rien redéployé.
 SOURCE : enregistrement de l'application (profil dev, base de démo).
 `}>
@@ -346,7 +338,7 @@ SOURCE : enregistrement de l'application (profil dev, base de démo).
 
       {/* 13 ─ MCD */}
       <Slide notes={n`
-ORATEUR : Anton · 1:00 (cumul 20:00)
+ORATEUR : Anton · 1:00 (cumul 19:00)
 Le modèle de données, simplifié en quatre groupes.
 • [clic] Sécurité : utilisateur, rôle, bitset de permissions et menus.
 • [clic] Structure : IUT, départements, parcours.
@@ -362,7 +354,7 @@ SOURCES : erp_back/src/main/java/fr/iut_unilim/erp_back/entity (relations @ManyT
 
       {/* 14 ─ Gestion de projet */}
       <Slide notes={n`
-ORATEUR : Mathis · 1:30 (cumul 21:30)
+ORATEUR : Mathis · 1:30 (cumul 20:30)
 • On travaille en Kanban sur GitHub Projects : Backlog, Ready, In progress, In review, Done.
 • [clic] Sur le tableau de l'équipe A : 64 cartes, dont 51 terminées. Il reste 2 cartes en cours, 4 en review, et 7 en attente (Ready et Backlog).
 • [clic] Chaque équipe travaille dans son fork, puis ouvre une pull request vers le dépôt commun. Le tableau commun aux deux équipes compte 245 cartes, dont 174 terminées. On fait un rapport d'avancement chaque semaine.
@@ -376,7 +368,7 @@ SOURCES : GitHub Projects SAE-BUT-3-ERP « ERP-Alexandre » et « IUT'Xpress Pro
 
       {/* 15 ─ Frise & activité */}
       <Slide notes={n`
-ORATEUR : Mathis · 1:00 (cumul 22:30)
+ORATEUR : Mathis · 1:00 (cumul 21:30)
 • [clic] La frise : on a repris le code le 3 septembre, créé l'organisation GitHub le 14, fusionné la connexion CAS mi-octobre, mis en production le tutorat et les stages le 13 novembre, et le TAC le 25.
 • [clic] L'activité monte fortement à partir d'octobre. Le pic de 236 commits correspond à la semaine de la mise en production. La semaine 44, sans aucun commit, correspond à [À COMPLÉTER : vacances ?]. On ne lit pas ces chiffres comme un classement : un commit ne vaut pas un autre.
 [À COMPLÉTER : planning prévu au départ, pour comparer prévu / réel]
@@ -389,7 +381,7 @@ SOURCES : git log du fork IUT-Xpress-A (commits par semaine ISO depuis le 01/09/
 
       {/* 16 ─ IA */}
       <Slide notes={n`
-ORATEUR : Adam · 2:00 (cumul 24:30)
+ORATEUR : Adam · 2:00 (cumul 23:30)
 [À COMPLÉTER : consignes à venir — quand, comment, pourquoi, utilité, à refaire ?]
 • Le lien avec le comparatif : gest-iut a été entièrement généré par IA. Résultat : une belle interface, mais pas de tests, pas de mise en production et des fonctions inachevées. C'est une des raisons pour lesquelles on ne l'a pas retenu.
 • Cette présentation a été préparée avec Claude Code : analyse du dépôt, diagrammes, enregistrements. Nous avons vérifié nous-mêmes chaque chiffre affiché, à partir du comparatif, du code et de git.
@@ -412,7 +404,7 @@ ORATEUR : Adam · 2:00 (cumul 24:30)
 
       {/* 17 ─ Démonstration */}
       <Slide notes={n`
-ORATEURS : Hugo (partie admin) puis Alexandre (partie enseignant) · 3:30 (cumul 28:00)
+ORATEURS : Hugo (partie admin) puis Alexandre (partie enseignant) · 3:30 (cumul 27:00)
 La vidéo dure 2 min, sans son : on la commente en direct. Des bandeaux numérotés (1 à 9) indiquent chaque étape. Le déroulé minuté et le texte sont dans notes/script_demo.md.
 Hugo : étapes 1 à 5 (0:00 → 0:50). Alexandre : étapes 6 à 9 (0:50 → 2:00).
 Si la vidéo ne se lance pas : cliquer sur ▶ ; elle est aussi disponible dans export/.
@@ -426,7 +418,7 @@ Si la vidéo ne se lance pas : cliquer sur ▶ ; elle est aussi disponible dans 
 
       {/* 18 ─ Bilan */}
       <Slide notes={n`
-ORATEUR : Anton · 1:30 (cumul 29:30)
+ORATEUR : Anton · 1:30 (cumul 28:30)
 • Fait : la connexion CAS en production, le système de permissions côté front, une grosse refonte du front, les notes organisationnelles, l'import et l'export CSV, et ${EVOLUTION.testsNow} tests côté back avec les deux équipes.
 • En cours : responsive, nettoyage Sonar, import/export de toutes les données, TAC.
 • À faire : faire passer la quality gate Sonar (${SONAR_NOW.newIssues} issues), écrire les premiers tests front, et durcir la transmission du jeton CAS (aujourd'hui passé dans l'URL puis dans un cookie posé par le front). Il reste ${ISSUES_COMMON.open} issues ouvertes sur le dépôt commun.
