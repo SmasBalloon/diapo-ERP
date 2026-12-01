@@ -497,7 +497,7 @@ SOURCES : PR du fork A, GitHub Projects (statuts), capture Sonar, gh issue list 
               </Fragment>
               <Fragment as="div" className="card" animation="fade-up" style={{ borderColor: '#b51621', padding: '12px 20px' }}>
                 <h3 style={{ color: '#96111a', fontSize: 28 }}>À faire</h3>
-                <p>quality gate Sonar · tests du front · jeton CAS plus sûr · {ISSUES_COMMON.open} issues ouvertes</p>
+                <p>quality gate Sonar · tests du front · jeton CAS plus sûr · {ISSUES_COMMON.open} issues ouvertes · Réparer la déconnexion CAS</p>
               </Fragment>
             </div>
             <div>
