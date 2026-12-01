@@ -294,13 +294,18 @@ SOURCES : comptage dans erp_back/src/test (30/11) vs nbillaud1/sae_erp ; capture
       <Slide notes={n`
 ORATEUR : Hugo · 1:30 (cumul 15:30)
 • À gauche, ce qui existait quand on a repris IUT-Xpress en septembre : le cœur pédagogique (fiches ressources avec export PDF, MCCC, SAE, compétences), les enseignants et leurs heures, les rôles avec des permissions configurables, la connexion CAS avec un JWT et les mails automatiques. Techniquement : ${EVOLUTION.controllersBefore} controllers, ${EVOLUTION.entitiesBefore} entités et un seul test.
-• [clic] À droite, ce qui a été ajouté depuis par les deux équipes : la structure de l'IUT (IUT, départements, parcours, groupes), la gestion des étudiants (stages, tutorat, aménagements), les statuts et notes organisationnelles des enseignants, le pilotage du département (TAC, organigramme, outils, matériel, partenariats), et des outils d'administration (import CSV, journal, sauvegarde et restauration de la base).
-• Côté technique : Tailwind et début de TypeScript au front, ${EVOLUTION.testsNow} tests au back, la CI/CD et le déploiement Docker complet qu'on a vus plus tôt.
+• [clic] À droite, ce que chacun de l'équipe A a ajouté :
+  – Mathis : refonte du front en Tailwind puis passage en TypeScript, contrôle d'accès par permissions côté front et back, fiabilisation du CAS, Docker.
+  – Anton : CI/CD avec SonarQube, coefficients par compétence et MCCC par année, import/export CSV (coefficients, rappels), tableau des utilisateurs, journal d'amélioration continue (TAC).
+  – Hugo : tests unitaires du back, back des notes organisationnelles, sauvegarde et restauration de la base, tutorat avec groupes, outils, matériel et partenariats.
+  – Adam : tests des services, pages d'erreur 403 / 404, refonte de la page Aide, couleurs par département.
+  – Alexandre : refonte de l'interface (accueil, connexion, modales, responsive), écrans des notes organisationnelles, pages de sauvegarde.
+• L'équipe N a ajouté en parallèle les étudiants, groupes, stages et aménagements. Au total, ${EVOLUTION.testsNow} tests au back.
 • L'architecture elle-même n'a pas changé : Vue 3 → API REST → Spring Boot (Controller → Service → Repository) → MariaDB. Aujourd'hui : ${EVOLUTION.controllersNow} controllers, ${EVOLUTION.entitiesNow} entités, ${EVOLUTION.vueNow} composants Vue.
-SOURCES : comparaison nbillaud1/sae_erp (03/09) et fork IUT-Xpress-A (controllers et entités de erp_back, package.json, .github/workflows) ; ajouts des équipes A + N.
+SOURCES : comparaison nbillaud1/sae_erp (03/09) et fork IUT-Xpress-A (controllers et entités de erp_back, package.json, .github/workflows) ; répartition par personne : git log --author du fork IUT-Xpress-A depuis le 01/09/2026.
 `}>
         <Frame kicker="Architecture" title="Ce qui existait, ce qu'on a ajouté">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: 28, alignItems: 'start' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.45fr', gap: 24, alignItems: 'start' }}>
             <BeforeAfterTable
               head="À la reprise · sept. 2026"
               tone="before"
@@ -314,15 +319,14 @@ SOURCES : comparaison nbillaud1/sae_erp (03/09) et fork IUT-Xpress-A (controller
             />
             <Fragment as="div" animation="fade-up">
               <BeforeAfterTable
-                head="Ajouté depuis · équipes A"
+                head="Ajouté depuis · équipe A, par personne"
                 tone="after"
                 rows={[
-                  ['Étudiants', 'tutorat'],
-                  ['Enseignants', 'statuts · notes organisationnelles'],
-                  ['Pilotage', 'TAC · organigramme · outils · matériel · partenariats'],
-                  ['Admin', 'sauvegarde BDD · import/export CSV · MCCC'],
-                  ['Structure', 'Page Erreur 404,403 · Page Help · Refacto Graphique'],
-                  ['Technique', `${EVOLUTION.testsNow} tests · CI/CD · Docker · Tailwind · SonarQube`],
+                  ['Mathis', 'refonte Tailwind · TypeScript · permissions front et back · CAS · Docker'],
+                  ['Anton', 'CI/CD + SonarQube · coefficients et MCCC · import/export CSV · TAC'],
+                  ['Hugo', 'tests back · notes organisationnelles · sauvegarde BDD · tutorat · outils, matériel'],
+                  ['Adam', 'tests services · pages 403 / 404 · page Aide · couleurs des départements'],
+                  ['Alexandre', 'refonte UI (accueil, connexion, modales) · écrans notes organisationnelles · sauvegarde'],
                 ]}
               />
             </Fragment>
