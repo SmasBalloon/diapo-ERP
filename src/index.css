@@ -146,3 +146,14 @@ body { background: var(--paper); }
 /* Kanban : les cartes glissent dans « Done » */
 .reveal .kanban-fill .kcard { opacity: 0; transform: translateX(-60px); transition: opacity .5s, transform .6s cubic-bezier(.2,.7,.2,1); }
 .reveal .kanban-fill.visible .kcard { opacity: 1; transform: none; }
+
+/* Sommaire */
+.toc { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(4, auto); gap: 18px 40px; }
+.toc li { display: grid; grid-template-columns: 64px 1fr; grid-template-rows: auto auto; column-gap: 14px; align-items: baseline; background: var(--panel); border: 2px solid var(--line-soft); border-radius: 18px; padding: 16px 24px; }
+.toc-num { grid-row: span 2; font-size: 40px; font-weight: 800; color: var(--brand); font-variant-numeric: tabular-nums; }
+.toc-part { font-size: 30px; font-weight: 700; color: var(--ink); }
+.toc-who { font-size: 24px; color: var(--ink-muted); }
+
+/* Ajouts par personne */
+.contrib { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; }
+.contrib .card { padding: 20px 26px; }

@@ -8,7 +8,6 @@ import Bars from './diagrams/Bars';
 import Radar from './diagrams/Radar';
 import Pipeline from './diagrams/Pipeline';
 import BeforeAfterTable from './components/BeforeAfterTable';
-import AuthSequence from './diagrams/AuthSequence';
 import Mcd from './diagrams/Mcd';
 import Timeline from './diagrams/Timeline';
 import Kanban from './diagrams/Kanban';
@@ -22,6 +21,61 @@ function playSmil(el: Element | null | undefined) {
   });
 }
 
+/** Ajouts de chaque membre de l'équipe A, pré-remplis depuis les commits du fork (à valider par chacun). */
+const CONTRIBUTIONS: { who: string; title: string; cards: [string, string][] }[] = [
+  {
+    who: 'Hugo',
+    title: 'Tests, sauvegarde et tutorat',
+    cards: [
+      ['Tests du back', 'services permissions, connexion, MCCC, ressources, fiches, SAE, compétences, mails…'],
+      ['Sauvegarde de la base', 'sauvegarde et restauration de la BDD, avec ses tests'],
+      ['Tutorat', 'sessions de tutorat par groupes · éditeur de texte riche'],
+      ['Back-office', 'CRUD enseignants, statuts, outils, matériel · back des notes organisationnelles · logs'],
+    ],
+  },
+  {
+    who: 'Adam',
+    title: 'Navigation, pages d’erreur et aide',
+    cards: [
+      ['Pages d’erreur', '404 et 403 redessinées · redirection automatique vers l’accueil'],
+      ['Aide', 'refonte de la page /help · contacts d’aide (back)'],
+      ['Navigation', 'bouton « Retour » · pied de page de recherche · en-têtes prénom / nom'],
+      ['Tests du back', 'RoleService · RankService · CourseHoursService · CriticalConcept'],
+    ],
+  },
+  {
+    who: 'Mathis',
+    title: 'Permissions, organigramme et notes',
+    cards: [
+      ['Permissions côté front', 'store de permissions · routes gardées · liens filtrés · contrôles côté back'],
+      ['Organigramme', 'organigramme du département : nœuds, liens, tâches, import'],
+      ['Notes organisationnelles', 'création · options filtrées (enseignants, vacataires) · back et front'],
+      ['Front', 'passage à Tailwind et TypeScript · notifications et dialogues · tests JWT, PDF, MCCC'],
+    ],
+  },
+  {
+    who: 'Anton',
+    title: 'CI/CD, MCCC et import/export',
+    cards: [
+      ['CI/CD', 'GitHub Actions · SonarQube Cloud · JaCoCo · déploiement Docker + nginx sur le VPS'],
+      ['MCCC', 'coefficients par compétence (ressources, SAE) · modales · filtres année, semestre, compétence'],
+      ['Import / export CSV', 'coefficients · rappels · journal d’amélioration continue'],
+      ['Utilisateurs', 'compte créé à la 1re connexion CAS · vue tableau · modification en masse'],
+    ],
+  },
+  {
+    who: 'Alexandre',
+    title: 'Refonte graphique et responsive',
+    cards: [
+      ['Refonte graphique', 'connexion, accueil, en-tête, barre latérale, ressources, RGPD en Tailwind'],
+      ['Responsive', 'valeurs absolues remplacées · modales retravaillées'],
+      ['Notes organisationnelles', 'consultation, édition et suppression côté front'],
+      ['Sauvegarde', 'pages de sauvegarde avec import / export · dialogues de confirmation'],
+    ],
+  },
+];
+
+const mmss = (t: number) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
 const n = (strings: TemplateStringsArray, ...v: unknown[]) => String.raw({ raw: strings }, ...v).trim();
 
 export default function App() {
@@ -53,8 +107,8 @@ export default function App() {
     >
       {/* 1 ─ Titre */}
       <Slide notes={n`
-ORATEUR : Mathis · 0:30 (cumul 0:30)
-« Bonjour. Nous sommes l'équipe A du projet IUT-Xpress : Mathis, Anton, Hugo, Adam et Alexandre. Nous allons vous présenter où nous en sommes à mi-parcours de la SAE ERP : le choix du projet, ce que nous en avons fait, notre organisation, puis une démonstration. »
+ORATEUR : Hugo · 0:15 (cumul 0:15)
+« Bonjour. Nous sommes l'équipe A du projet IUT-Xpress : Mathis, Anton, Hugo, Adam et Alexandre. Nous allons vous présenter où nous en sommes à mi-parcours de la SAE ERP. »
 `}>
         <div className="hero">
           <div className="kicker">SAE · BUT Informatique 3 · Soutenance de mi-parcours</div>
@@ -65,9 +119,36 @@ ORATEUR : Mathis · 0:30 (cumul 0:30)
         </div>
       </Slide>
 
+      {/* 1b ─ Sommaire */}
+      <Slide notes={n`
+ORATEUR : Hugo · 0:30 (cumul 0:45)
+« Voici notre déroulé : le contexte, l'analyse du besoin, les trois projets qu'on a comparés et celui qu'on a retenu, ce qu'on en a fait, notre organisation, la place de l'IA, une démonstration, puis ce qui reste à faire. Chacun présentera sa partie. »
+`}>
+        <Frame kicker="Sommaire" title="Notre déroulé">
+          <ol className="toc">
+            {[
+              ['Contexte', 'Hugo'],
+              ['Analyse du besoin', 'Adam · Mathis · Anton'],
+              ['Projets candidats et choix', 'Alexandre'],
+              ["Ce qu'on en a fait", 'Adam · Tous · Hugo'],
+              ['Gestion de projet', 'Mathis'],
+              ["Utilisation de l'IA", 'Tous'],
+              ['Démonstration', 'Adam'],
+              ['Ce qui reste', 'Anton'],
+            ].map(([part, who], i) => (
+              <li key={part}>
+                <span className="toc-num">{String(i + 1).padStart(2, '0')}</span>
+                <span className="toc-part">{part}</span>
+                <span className="toc-who">{who}</span>
+              </li>
+            ))}
+          </ol>
+        </Frame>
+      </Slide>
+
       {/* 2 ─ Contexte */}
       <Slide notes={n`
-ORATEUR : Mathis · 2:30 (cumul 3:00)
+ORATEUR : Hugo · 2:15 (cumul 3:00)
 • Le besoin : l'IUT gère aujourd'hui les fiches ressources, les MCCC (heures, enseignants, SAE, compétences) et les droits des utilisateurs avec des outils dispersés. L'objectif de la SAE est un ERP unique pour ça.
 • [clic ×3] Point de départ : on ne part pas de zéro. Trois projets d'étudiants existaient déjà : IUT-Xpress, gest-iut et Syncadia.
 • [clic] Notre première tâche a été de les départager avec une grille de critères…
@@ -112,7 +193,7 @@ SOURCES : erp_back/.../loaders/RoleLoader.java ; PermissionService.hasPrivilege 
 
       {/* 4 ─ Maquettes */}
       <Slide notes={n`
-ORATEUR : Adam · 1:30 (cumul 6:00)
+ORATEUR : Mathis · 1:30 (cumul 6:00)
 • Pour les nouveaux écrans, on maquette avant de coder. Ici, une maquette réalisée avec Claude Design : l'écran « Notes organisationnelles », qui affiche pour chaque UE les ressources, l'enseignant référent et l'équipe pédagogique.
 • On reprend la charte de l'application : bandeau bordeaux → orange, filtres en haut, tableau groupé par UE.
 • Trois choix fonctionnels qu'on retrouve dans cet écran :
@@ -138,7 +219,7 @@ SOURCES : sources/maquette/MCCC – Équipe pédagogique par UE.html (Claude Des
 
       {/* 4b ─ Mise en production : CI/CD + Docker */}
       <Slide notes={n`
-ORATEUR : Adam · 0:30 (cumul 6:30)
+ORATEUR : Anton · 0:30 (cumul 6:30)
 • Le besoin central, c'est la mise en production et la fiabilisation : l'application existe déjà, il faut qu'elle tourne en conditions réelles à l'IUT et qu'on puisse s'y fier.
 • [clic] La CI (GitHub Actions) tourne à chaque push ou pull request sur master et dev : côté back, les tests Gradle avec couverture JaCoCo puis une analyse SonarQube ; côté front, le lint et le build.
 • [clic] La CD ne part que sur master, et seulement si la CI est verte : elle construit deux images Docker (front et back), les pousse sur le registre GitHub (ghcr.io), puis un runner installé sur le VPS fait docker compose pull et up.
@@ -213,7 +294,7 @@ La BDD n'est pas notée : le comparatif ne juge le modèle que pour IUT-Xpress (
 
       {/* 8 ─ Solution retenue */}
       <Slide notes={n`
-ORATEUR : Hugo · 1:30 (cumul 12:30)
+ORATEUR : Alexandre · 1:30 (cumul 12:30)
 • [clic] On fait passer les trois projets dans la grille…
 • [clic] … gest-iut et Syncadia sont écartés…
 • [clic] … et on retient IUT-Xpress, avec ${RADAR.xpress.reduce((a, b) => a + b, 0)}/30.
@@ -231,7 +312,7 @@ SOURCES : PDF + grille (notes/plan.md).
 
       {/* 9 ─ Faiblesses → corrections */}
       <Slide notes={n`
-ORATEUR : Hugo · 1:30 (cumul 14:00)
+ORATEUR : Adam · 1:30 (cumul 14:00)
 On l'a choisi en connaissant ses faiblesses. Voici ce qu'on en a fait.
 • [clic] Tests : on partait de 1 seul test. Aujourd'hui, le back a ${EVOLUTION.testFilesNow} fichiers de test et ${EVOLUTION.testsNow} méthodes @Test. Sonar mesure ${SONAR_NOW.coverage} de couverture sur le nouveau code. Ces chiffres comptent le travail des deux équipes. Il reste à tester le front : 0 test pour l'instant.
 • [clic] Qualité : Sonar tourne dans la CI GitHub Actions, avec PMD et SpotBugs depuis le 13/11. Soyons honnêtes : la quality gate est encore en échec, avec ${SONAR_NOW.newIssues} issues sur le nouveau code. C'est notre prochaine priorité. La duplication est à ${SONAR_NOW.duplication}.
@@ -263,17 +344,15 @@ SOURCES : comptage dans erp_back/src/test (30/11) vs nbillaud1/sae_erp ; capture
         </Frame>
       </Slide>
 
-      {/* 10 ─ Architecture : avant / après */}
+      {/* 10 ─ À la reprise */}
       <Slide notes={n`
-ORATEUR : Hugo · 1:30 (cumul 15:30)
-• À gauche, ce qui existait quand on a repris IUT-Xpress en septembre : le cœur pédagogique (fiches ressources avec export PDF, MCCC, SAE, compétences), les enseignants et leurs heures, les rôles avec des permissions configurables, la connexion CAS avec un JWT et les mails automatiques. Techniquement : ${EVOLUTION.controllersBefore} controllers, ${EVOLUTION.entitiesBefore} entités et un seul test.
-• [clic] À droite, ce qui a été ajouté depuis par les deux équipes : la structure de l'IUT (IUT, départements, parcours, groupes), la gestion des étudiants (stages, tutorat, aménagements), les statuts et notes organisationnelles des enseignants, le pilotage du département (TAC, organigramme, outils, matériel, partenariats), et des outils d'administration (import CSV, journal, sauvegarde et restauration de la base).
-• Côté technique : Tailwind et début de TypeScript au front, ${EVOLUTION.testsNow} tests au back, la CI/CD et le déploiement Docker complet qu'on a vus plus tôt.
-• L'architecture elle-même n'a pas changé : Vue 3 → API REST → Spring Boot (Controller → Service → Repository) → MariaDB. Aujourd'hui : ${EVOLUTION.controllersNow} controllers, ${EVOLUTION.entitiesNow} entités, ${EVOLUTION.vueNow} composants Vue.
-SOURCES : comparaison nbillaud1/sae_erp (03/09) et fork IUT-Xpress-A (controllers et entités de erp_back, package.json, .github/workflows) ; ajouts des équipes A + N.
+ORATEURS : Tous · 0:30 (cumul 14:30)
+• Ce qui existait quand on a repris IUT-Xpress en septembre : le cœur pédagogique (fiches ressources avec export PDF, MCCC, SAE, compétences), les enseignants et leurs heures, les rôles avec des permissions configurables, la connexion CAS avec un JWT et les mails automatiques. Techniquement : ${EVOLUTION.controllersBefore} controllers, ${EVOLUTION.entitiesBefore} entités et un seul test.
+• L'architecture n'a pas changé : Vue 3 → API REST → Spring Boot (Controller → Service → Repository) → MariaDB. Chacun présente maintenant ce qu'il a ajouté.
+SOURCES : comparaison nbillaud1/sae_erp (03/09) et fork IUT-Xpress-A.
 `}>
-        <Frame kicker="Architecture" title="Ce qui existait, ce qu'on a ajouté">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: 28, alignItems: 'start' }}>
+        <Frame kicker="Ce qu'on en a fait" title="Ce qui existait à la reprise">
+          <div style={{ maxWidth: 900 }}>
             <BeforeAfterTable
               head="À la reprise · sept. 2026"
               tone="before"
@@ -285,60 +364,41 @@ SOURCES : comparaison nbillaud1/sae_erp (03/09) et fork IUT-Xpress-A (controller
                 ['Technique', `${EVOLUTION.controllersBefore} controllers · ${EVOLUTION.entitiesBefore} entités · ${EVOLUTION.testsBefore} test`],
               ]}
             />
-            <Fragment as="div" animation="fade-up">
-              <BeforeAfterTable
-                head="Ajouté depuis · équipes A"
-                tone="after"
-                rows={[
-                  ['Étudiants', 'tutorat'],
-                  ['Enseignants', 'statuts · notes organisationnelles'],
-                  ['Pilotage', 'TAC · organigramme · outils · matériel · partenariats'],
-                  ['Admin', 'sauvegarde BDD · import/export CSV · MCCC'],
-                  ['Structure', 'Page Erreur 404,403 · Page Help · Refacto Graphique'],
-                  ['Technique', `${EVOLUTION.testsNow} tests · CI/CD · Docker · Tailwind · SonarQube`],
-                ]}
-              />
-            </Fragment>
           </div>
         </Frame>
       </Slide>
 
-      {/* 11 ─ Authentification */}
-      <Slide notes={n`
-ORATEUR : Anton · 1:30 (cumul 17:00)
-En production, on se connecte avec le CAS de l'université : l'ERP ne stocke aucun mot de passe.
-• [clic] L'utilisateur clique sur « Connexion » ; le front le redirige vers le serveur CAS.
-• [clic] Il saisit ses identifiants universitaires… sur le CAS, pas chez nous.
-• [clic] Le CAS le renvoie vers notre back avec un ticket.
-• [clic] Le back valide ce ticket auprès du CAS (protocole CAS 3.0) et récupère l'identifiant, le mail et le nom.
-• [clic] Si la personne fait partie du personnel, on crée ou charge son compte, puis on signe un JWT. J'ai ajouté cette création automatique le 12/11.
-• [clic] Le back redirige vers le front avec ce jeton.
-• [clic] Ensuite, chaque appel API porte le cookie, que le JwtFilter vérifie.
-En développement, le profil Spring « dev » remplace le CAS par une connexion locale avec un identifiant de test. Ce profil n'est jamais chargé en production.
-SOURCES : services/api.js (connectWithCas), CasSecurityConfig.java, CasUserProvisioningService, AuthSuccess.vue, AuthService.handleCasLogin, JwtFilter.java, SecurityConfig.java (@Profile dev/test).
+      {/* 10b ─ Ce que chacun a ajouté (pré-rempli depuis les commits du fork A, à valider par chacun) */}
+      {CONTRIBUTIONS.map(({ who, title, cards }, i) => (
+        <Slide key={who} notes={n`
+ORATEUR : ${who} · 0:45 (cumul ${mmss(14 * 60 + 30 + 45 * (i + 1))})
+Présenter ses ajouts, une carte après l'autre.
+SOURCE : git log du fork IUT-Xpress-A depuis le 01/09/2026 (commits de ${who}).
 `}>
-        <Frame kicker="Architecture · authentification" title="Connexion via le CAS de l'université">
-          <AuthSequence />
-        </Frame>
-      </Slide>
+          <Frame kicker={`Ce qu'on a ajouté · ${who}`} title={title}>
+            <div className="contrib">
+              {cards.map(([h, p]) => (
+                <div key={h} className="card">
+                  <h3>{h}</h3>
+                  <p>{p}</p>
+                </div>
+              ))}
+            </div>
+          </Frame>
+        </Slide>
+      ))}
 
-      {/* 12b ─ Permissions en vrai */}
+      {/* 10c ─ Diapo blanche */}
       <Slide notes={n`
-ORATEUR : Anton · 1:00 (cumul 18:00)
-• C'est le point fort qui nous a fait choisir IUT-Xpress : un rôle porte une liste de permissions (${EVOLUTION.permissions} aujourd'hui), vérifiées côté front (routes gardées) et côté back (${EVOLUTION.preAuthorize} @PreAuthorize).
-• En vrai : l'administrateur ouvre le rôle Professeur, active « Gestion des SAE » et enregistre. L'enseignant se reconnecte, et une nouvelle tuile « Contenu UE » apparaît. On n'a pas touché au code et on n'a rien redéployé.
-SOURCE : enregistrement de l'application (profil dev, base de démo).
+ORATEURS : Tous · 0:00 (cumul 18:15)
+Diapo blanche.
 `}>
-        <Frame kicker="Architecture · permissions" title="Une permission cochée, un menu en plus">
-          <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <Media src="/assets/gif/permission-menu.gif" label="GIF permission → nouveau menu" width={880} height={495} />
-          </div>
-        </Frame>
+        <div />
       </Slide>
 
       {/* 13 ─ MCD */}
       <Slide notes={n`
-ORATEUR : Anton · 1:00 (cumul 19:00)
+ORATEUR : Hugo · 1:00 (cumul 19:15)
 Le modèle de données, simplifié en quatre groupes.
 • [clic] Sécurité : utilisateur, rôle, bitset de permissions et menus.
 • [clic] Structure : IUT, départements, parcours.
@@ -354,7 +414,7 @@ SOURCES : erp_back/src/main/java/fr/iut_unilim/erp_back/entity (relations @ManyT
 
       {/* 14 ─ Gestion de projet */}
       <Slide notes={n`
-ORATEUR : Mathis · 1:30 (cumul 20:30)
+ORATEUR : Mathis · 1:30 (cumul 20:45)
 • On travaille en Kanban sur GitHub Projects : Backlog, Ready, In progress, In review, Done.
 • [clic] Sur le tableau de l'équipe A : 64 cartes, dont 51 terminées. Il reste 2 cartes en cours, 4 en review, et 7 en attente (Ready et Backlog).
 • [clic] Chaque équipe travaille dans son fork, puis ouvre une pull request vers le dépôt commun. Le tableau commun aux deux équipes compte 245 cartes, dont 174 terminées. On fait un rapport d'avancement chaque semaine.
@@ -368,7 +428,7 @@ SOURCES : GitHub Projects SAE-BUT-3-ERP « ERP-Alexandre » et « IUT'Xpress Pro
 
       {/* 15 ─ Frise & activité */}
       <Slide notes={n`
-ORATEUR : Mathis · 1:00 (cumul 21:30)
+ORATEUR : Mathis · 1:00 (cumul 21:45)
 • [clic] La frise : on a repris le code le 3 septembre, créé l'organisation GitHub le 14, fusionné la connexion CAS mi-octobre, mis en production le tutorat et les stages le 13 novembre, et le TAC le 25.
 • [clic] L'activité monte fortement à partir d'octobre. Le pic de 236 commits correspond à la semaine de la mise en production. La semaine 44, sans aucun commit, correspond à [À COMPLÉTER : vacances ?]. On ne lit pas ces chiffres comme un classement : un commit ne vaut pas un autre.
 [À COMPLÉTER : planning prévu au départ, pour comparer prévu / réel]
@@ -381,7 +441,7 @@ SOURCES : git log du fork IUT-Xpress-A (commits par semaine ISO depuis le 01/09/
 
       {/* 16 ─ IA */}
       <Slide notes={n`
-ORATEUR : Adam · 2:00 (cumul 23:30)
+ORATEURS : Tous · 2:00 (cumul 23:45)
 [À COMPLÉTER : consignes à venir — quand, comment, pourquoi, utilité, à refaire ?]
 • Le lien avec le comparatif : gest-iut a été entièrement généré par IA. Résultat : une belle interface, mais pas de tests, pas de mise en production et des fonctions inachevées. C'est une des raisons pour lesquelles on ne l'a pas retenu.
 • Cette présentation a été préparée avec Claude Code : analyse du dépôt, diagrammes, enregistrements. Nous avons vérifié nous-mêmes chaque chiffre affiché, à partir du comparatif, du code et de git.
@@ -404,9 +464,8 @@ ORATEUR : Adam · 2:00 (cumul 23:30)
 
       {/* 17 ─ Démonstration */}
       <Slide notes={n`
-ORATEURS : Hugo (partie admin) puis Alexandre (partie enseignant) · 3:30 (cumul 27:00)
+ORATEUR : Adam · 3:30 (cumul 27:15)
 La vidéo dure 2 min, sans son : on la commente en direct. Des bandeaux numérotés (1 à 9) indiquent chaque étape. Le déroulé minuté et le texte sont dans notes/script_demo.md.
-Hugo : étapes 1 à 5 (0:00 → 0:50). Alexandre : étapes 6 à 9 (0:50 → 2:00).
 Si la vidéo ne se lance pas : cliquer sur ▶ ; elle est aussi disponible dans export/.
 `}>
         <Frame kicker="Démonstration" title="Un scénario de bout en bout">
@@ -418,7 +477,7 @@ Si la vidéo ne se lance pas : cliquer sur ▶ ; elle est aussi disponible dans 
 
       {/* 18 ─ Bilan */}
       <Slide notes={n`
-ORATEUR : Anton · 1:30 (cumul 28:30)
+ORATEUR : Anton · 1:30 (cumul 28:45)
 • Fait : la connexion CAS en production, le système de permissions côté front, une grosse refonte du front, les notes organisationnelles, l'import et l'export CSV, et ${EVOLUTION.testsNow} tests côté back avec les deux équipes.
 • En cours : responsive, nettoyage Sonar, import/export de toutes les données, TAC.
 • À faire : faire passer la quality gate Sonar (${SONAR_NOW.newIssues} issues), écrire les premiers tests front, et durcir la transmission du jeton CAS (aujourd'hui passé dans l'URL puis dans un cookie posé par le front). Il reste ${ISSUES_COMMON.open} issues ouvertes sur le dépôt commun.
