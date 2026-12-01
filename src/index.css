@@ -146,3 +146,9 @@ body { background: var(--paper); }
 /* Kanban : les cartes glissent dans « Done » */
 .reveal .kanban-fill .kcard { opacity: 0; transform: translateX(-60px); transition: opacity .5s, transform .6s cubic-bezier(.2,.7,.2,1); }
 .reveal .kanban-fill.visible .kcard { opacity: 1; transform: none; }
+
+/* Sommaire */
+.toc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 26px; align-content: center; height: 100%; }
+.toc li.card { display: flex; align-items: center; gap: 22px; padding: 18px 24px; }
+.toc .toc-num { font-size: 44px; font-weight: 800; line-height: 1; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; min-width: 64px; }
+.toc h3 { margin-bottom: 4px; }

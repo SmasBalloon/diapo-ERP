@@ -53,8 +53,8 @@ export default function App() {
     >
       {/* 1 ─ Titre */}
       <Slide notes={n`
-ORATEUR : Mathis · 0:30 (cumul 0:30)
-« Bonjour. Nous sommes l'équipe A du projet IUT-Xpress : Mathis, Anton, Hugo, Adam et Alexandre. Nous allons vous présenter où nous en sommes à mi-parcours de la SAE ERP : le choix du projet, ce que nous en avons fait, notre organisation, puis une démonstration. »
+ORATEUR : Mathis · 0:15 (cumul 0:15)
+« Bonjour. Nous sommes l'équipe A du projet IUT-Xpress : Mathis, Anton, Hugo, Adam et Alexandre. Nous allons vous présenter où nous en sommes à mi-parcours de la SAE ERP. »
 `}>
         <div className="hero">
           <div className="kicker">SAE · BUT Informatique 3 · Soutenance de mi-parcours</div>
@@ -63,6 +63,33 @@ ORATEUR : Mathis · 0:30 (cumul 0:30)
           <p className="subtitle" style={{ marginTop: 48 }}>Équipe A : Mathis · Anton · Hugo · Adam · Alexandre</p>
           <p className="subtitle">IUT du Limousin · lundi 7 décembre 2026</p>
         </div>
+      </Slide>
+
+      {/* 1b ─ Sommaire */}
+      <Slide notes={n`
+ORATEUR : Mathis · 0:15 (cumul 0:30)
+« Six temps : le contexte et l'analyse du besoin, les trois projets qu'on a comparés et notre choix, ce qu'on a construit dessus, notre organisation et l'usage de l'IA, une démonstration, puis un bilan. »
+`}>
+        <Frame kicker="Sommaire" title="Le déroulé de la présentation">
+          <ol className="toc">
+            {[
+              ['Contexte et analyse', 'le besoin, les utilisateurs, les maquettes'],
+              ['Pistes envisagées', 'trois projets comparés, la solution retenue'],
+              ['Ce qu’on en a fait', 'corrections, architecture, CAS, permissions, données'],
+              ['Gestion de projet', 'Kanban, forks, planning, usage de l’IA'],
+              ['Démonstration', 'un scénario de bout en bout'],
+              ['Bilan', 'où on en est, et la suite'],
+            ].map(([t, d], i) => (
+              <li key={t} className="card">
+                <span className="toc-num">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3>{t}</h3>
+                  <p className="muted">{d}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Frame>
       </Slide>
 
       {/* 2 ─ Contexte */}
