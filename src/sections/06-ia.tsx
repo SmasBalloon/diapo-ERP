@@ -3,13 +3,70 @@ import { Frame } from '../components/Frame';
 import { IA_RETOURS, type IaTexte } from '../data/ia';
 import { mmss, n } from '../lib/notes';
 
+function GeminiIcon() {
+  return (
+    <svg width={24} height={24} viewBox="0 0 24 24" aria-hidden="true" style={{ flex: 'none' }}>
+      <defs>
+        <linearGradient id="gemini-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#1c69ff" />
+          <stop offset="55%" stopColor="#8e75ff" />
+          <stop offset="100%" stopColor="#d96570" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M12 0.5C12 6.85 17.15 12 23.5 12C17.15 12 12 17.15 12 23.5C12 17.15 6.85 12 0.5 12C6.85 12 12 6.85 12 0.5Z"
+        fill="url(#gemini-grad)"
+      />
+    </svg>
+  );
+}
+
+function AntigravityIcon() {
+  return (
+    <svg width={24} height={24} viewBox="0 0 24 24" aria-hidden="true" style={{ flex: 'none' }}>
+      <defs>
+        <linearGradient id="ag-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#4285f4" />
+          <stop offset="40%" stopColor="#34a853" />
+          <stop offset="72%" stopColor="#fbbc05" />
+          <stop offset="100%" stopColor="#ea4335" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M12 2.5C9.9 2.5 8.5 4.4 7.1 7.7L2.6 18.6C2.1 19.8 3.2 21 4.4 20.4C6.8 19.2 9.2 15.8 12 15.8C14.8 15.8 17.2 19.2 19.6 20.4C20.8 21 21.9 19.8 21.4 18.6L16.9 7.7C15.5 4.4 14.1 2.5 12 2.5Z"
+        fill="url(#ag-grad)"
+      />
+    </svg>
+  );
+}
+
+/** Logo associé à un outil (recherche par préfixe du nom, insensible à la casse). */
+const IMAGE_LOGOS: [prefix: string, src: string][] = [['claude', '/assets/logos/claude.svg']];
+const ICON_LOGOS: [prefix: string, icon: () => React.JSX.Element][] = [
+  ['gemini', GeminiIcon],
+  ['antigravity', AntigravityIcon],
+];
+
+function OutilBadge({ name }: { name: string }) {
+  const lower = name.toLowerCase();
+  const imgSrc = IMAGE_LOGOS.find(([p]) => lower.startsWith(p))?.[1];
+  const Icon = ICON_LOGOS.find(([p]) => lower.startsWith(p))?.[1];
+  return (
+    <span className="chip brand" style={{ fontWeight: 700, gap: 10 }}>
+      {imgSrc && <img src={imgSrc} alt="" style={{ width: 26, height: 26, margin: 0, border: 0, boxShadow: 'none', background: 'none' }} />}
+      {!imgSrc && Icon && <Icon />}
+      {name}
+    </span>
+  );
+}
+
 function IaCard({ title, text, dot, brand = false }: { title: string; text: IaTexte; dot: string; brand?: boolean }) {
   const items = Array.isArray(text) ? text.filter(Boolean) : text ? [text] : [];
   return (
-    <div className={brand ? 'card brand' : 'card'} style={{ padding: '18px 24px', display: 'flex', flexDirection: 'column' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
+    <div className={brand ? 'card brand' : 'card'} style={{ padding: '16px 22px', display: 'flex', flexDirection: 'column' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
         <span className="dot" style={{ background: dot }} />
-        <h3 style={{ margin: 0, fontSize: 28 }}>{title}</h3>
+        <h3 style={{ margin: 0, fontSize: 26 }}>{title}</h3>
       </div>
       {items.length === 0 ? (
         <p className="todo">[À COMPLÉTER]</p>
@@ -24,19 +81,10 @@ function IaCard({ title, text, dot, brand = false }: { title: string; text: IaTe
   );
 }
 
-/** Logo associé à un outil (recherche par préfixe du nom, insensible à la casse). */
-const LOGOS: [prefix: string, src: string][] = [['claude', '/assets/logos/claude.svg']];
-const logoFor = (outil: string) => LOGOS.find(([p]) => outil.toLowerCase().startsWith(p))?.[1];
-
-function OutilBadge({ name }: { name: string }) {
-  const logo = logoFor(name);
-  return (
-    <span className="chip brand" style={{ fontWeight: 700, gap: 10 }}>
-      {logo && <img src={logo} alt="" style={{ width: 26, height: 26, margin: 0, border: 0, boxShadow: 'none', background: 'none' }} />}
-      {name}
-    </span>
-  );
-}
+const fmt = (text: IaTexte) => {
+  const items = Array.isArray(text) ? text.filter(Boolean) : text ? [text] : [];
+  return items.length ? items.join(' · ') : '[À COMPLÉTER]';
+};
 
 /** 06 · Utilisation de l'IA — une diapo par membre (contenu dans src/data/ia.ts) */
 export default function IA() {
@@ -48,9 +96,11 @@ export default function IA() {
           notes={n`
 ORATEUR : ${m.who} · 0:30 (cumul ${mmss(21 * 60 + 45 + 30 * (i + 1))})
 Retour individuel de ${m.who} sur l'utilisation de l'IA :
-• Quand · Comment · Pourquoi
-• Est-ce utile ? · À refaire ?
-[À COMPLÉTER dans src/data/ia.ts]
+• Quand : ${fmt(m.quand)}
+• Comment : ${fmt(m.comment)}
+• Pourquoi : ${fmt(m.pourquoi)}
+• Est-ce utile ? : ${fmt(m.utile)}
+• À refaire ? : ${fmt(m.aRefaire)}
 `}
         >
           <Frame
@@ -62,13 +112,13 @@ Retour individuel de ${m.who} sur l'utilisation de l'IA :
               </span>
             }
           >
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 20, height: '100%' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20, flex: 1 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 18, height: '100%' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '0.85fr 1.35fr 1fr', gap: 18, flex: 1.3 }}>
                 <IaCard title="Quand ?" text={m.quand} dot="var(--orange)" />
                 <IaCard title="Comment ?" text={m.comment} dot="var(--orange)" />
                 <IaCard title="Pourquoi ?" text={m.pourquoi} dot="var(--orange)" />
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, flex: 1 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18, flex: 0.7 }}>
                 <IaCard title="Est-ce utile ?" text={m.utile} dot="var(--ok)" />
                 <IaCard title="À refaire ?" text={m.aRefaire} dot="var(--brand)" brand />
               </div>

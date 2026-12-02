@@ -1,13 +1,13 @@
 /**
  * Retours individuels sur l'utilisation de l'IA (une diapo par membre).
- * Laisser une chaîne vide '' pour afficher le badge [À COMPLÉTER].
+ * Laisser une chaîne vide '' ou un tableau vide [] pour afficher le badge [À COMPLÉTER].
  * Un tableau de chaînes est affiché en liste à puces.
  */
 export type IaTexte = string | string[];
 
 export type IaRetour = {
   who: string;
-  /** Outils utilisés, un badge par outil (logo affiché si connu, cf. LOGOS dans 06-ia.tsx). */
+  /** Outils utilisés, un badge par outil (logo affiché si connu : Claude, Gemini, Antigravity). */
   outils: string[];
   quand: IaTexte;
   comment: IaTexte;
@@ -19,30 +19,38 @@ export type IaRetour = {
 export const IA_RETOURS: IaRetour[] = [
   {
     who: 'Hugo',
-    outils: [],
-    quand: '',
-    comment: '',
-    pourquoi: '',
-    utile: '',
-    aRefaire: '',
+    outils: ['Antigravity', 'Gemini'],
+    quand: ['Tests unitaires', 'Documentation', 'Refactoring', 'CRUD simples'],
+    comment: [
+      'Interface web · Antigravity',
+      'Gemini 3.8 Flash · 3 Pro · 4 Hydrogen · 4 Neon',
+      'Relecture systématique du code',
+      'Tests : 1re version à la main → complétion IA',
+    ],
+    pourquoi: [
+      'Gain de temps (code sans logique métier lourde)',
+      'Éviter de se perdre dans les docs',
+    ],
+    utile: ['Oui'],
+    aRefaire: ['Antigravity dès le début (contexte plus large)'],
   },
   {
     who: 'Adam',
     outils: [],
-    quand: '',
-    comment: '',
-    pourquoi: '',
-    utile: '',
-    aRefaire: '',
+    quand: [],
+    comment: [],
+    pourquoi: [],
+    utile: [],
+    aRefaire: [],
   },
   {
     who: 'Mathis',
     outils: [],
-    quand: '',
-    comment: '',
-    pourquoi: '',
-    utile: '',
-    aRefaire: '',
+    quand: [],
+    comment: [],
+    pourquoi: [],
+    utile: [],
+    aRefaire: [],
   },
   {
     who: 'Anton',
@@ -56,10 +64,10 @@ export const IA_RETOURS: IaRetour[] = [
   {
     who: 'Alexandre',
     outils: [],
-    quand: '',
-    comment: '',
-    pourquoi: '',
-    utile: '',
-    aRefaire: '',
+    quand: [],
+    comment: [],
+    pourquoi: [],
+    utile: [],
+    aRefaire: [],
   },
 ];
