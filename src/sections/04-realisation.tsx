@@ -1,5 +1,4 @@
 import { Fragment, Slide, Stack } from '@revealjs/react';
-import BeforeAfterTable from '../components/BeforeAfterTable';
 import { Media } from '../components/Media';
 import { Frame } from '../components/Frame';
 import Mcd from '../diagrams/Mcd';
@@ -50,8 +49,21 @@ SOURCES : comptage dans erp_back/src/test (30/11) vs nbillaud1/sae_erp ; capture
   );
 }
 
+/** Domaines déjà présents à la reprise (sept. 2026) */
+const REPRISE_DOMAINES: [string, string][] = [
+  ['Pédagogie', 'fiches ressources + PDF · MCCC · SAE · compétences'],
+  ['Enseignants', 'liste · heures CM / TD / TP'],
+  ['Droits', 'rôles + permissions configurables'],
+  ['Connexion', 'CAS université + JWT · mails automatiques'],
+];
+
 /** Ce qui existait à la reprise */
 function Reprise() {
+  const stats: [number, string, boolean?][] = [
+    [EVOLUTION.controllersBefore, 'controllers'],
+    [EVOLUTION.entitiesBefore, 'entités'],
+    [EVOLUTION.testsBefore, 'test', true],
+  ];
   return (
     <Slide notes={n`
 ORATEURS : Tous · 0:30 (cumul 14:30)
@@ -59,19 +71,66 @@ ORATEURS : Tous · 0:30 (cumul 14:30)
 • L'architecture n'a pas changé : Vue 3 → API REST → Spring Boot (Controller → Service → Repository) → MariaDB. Chacun présente maintenant ce qu'il a ajouté.
 SOURCES : comparaison nbillaud1/sae_erp (03/09) et fork IUT-Xpress-A.
 `}>
-      <Frame kicker="Ce qu'on en a fait" title="Ce qui existait à la reprise">
-        <div style={{ maxWidth: 900 }}>
-          <BeforeAfterTable
-            head="À la reprise · sept. 2026"
-            tone="before"
-            rows={[
-              ['Pédagogie', 'fiches ressources + PDF · MCCC · SAE · compétences'],
-              ['Enseignants', 'liste · heures CM / TD / TP'],
-              ['Droits', 'rôles + permissions configurables'],
-              ['Connexion', 'CAS université + JWT · mails auto'],
-              ['Technique', `${EVOLUTION.controllersBefore} controllers · ${EVOLUTION.entitiesBefore} entités · ${EVOLUTION.testsBefore} test`],
-            ]}
-          />
+      <Frame kicker="Ce qu'on en a fait · sept. 2026" title="Ce qui existait à la reprise">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
+          <div className="contrib">
+            {REPRISE_DOMAINES.map(([h, p]) => (
+              <div key={h} className="card">
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
+                  <span className="dot" style={{ background: 'var(--orange)' }} />
+                  <h3 style={{ margin: 0 }}>{h}</h3>
+                </div>
+                <p className="muted">{p}</p>
+              </div>
+            ))}
+          </div>
+
+          <div
+            className="card brand"
+            style={{
+              padding: '18px 28px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 24,
+            }}
+          >
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <span className="chip brand">Socle technique</span>
+                <span style={{ fontWeight: 700, fontSize: 24 }}>Architecture conservée</span>
+              </div>
+              <p className="small muted" style={{ marginTop: 8 }}>
+                Vue 3 → API REST → Spring Boot → MariaDB
+              </p>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: 28 }}>
+              {stats.map(([value, label, warn], i) => (
+                <div
+                  key={label}
+                  style={{
+                    borderLeft: i > 0 ? '2px solid var(--line-soft)' : undefined,
+                    paddingLeft: i > 0 ? 28 : 0,
+                    textAlign: 'center',
+                  }}
+                >
+                  <div
+                    style={{
+                      fontSize: 38,
+                      fontWeight: 800,
+                      lineHeight: 1.05,
+                      fontVariantNumeric: 'tabular-nums',
+                      color: warn ? 'var(--ko)' : 'var(--brand)',
+                    }}
+                  >
+                    {value}
+                  </div>
+                  <div className="small muted" style={{ marginTop: 2 }}>{label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </Frame>
     </Slide>
@@ -145,20 +204,19 @@ Diapo blanche.
   );
 }
 
-/** Modèle de données (MCD) */
+/** Modèle de données (MLD) */
 function ModeleDonnees() {
   return (
     <Slide notes={n`
 ORATEUR : Hugo · 1:00 (cumul 19:15)
-Le modèle de données, simplifié en quatre groupes.
-• [clic] Sécurité : utilisateur, rôle, bitset de permissions et menus.
-• [clic] Structure : IUT, départements, parcours.
-• [clic] Pédagogie : ressources et leurs fiches, SAE, compétences, avec les tables de liaison.
-• [clic] MCCC : la MCCC relie une ressource, un parcours et des heures (CM, TD, TP, DS, projet, alternance), avec un coefficient par compétence. La note organisationnelle lie un enseignant à une ressource, en tant que référent ou non.
-On est passés de ${EVOLUTION.entitiesBefore} à ${EVOLUTION.entitiesNow} entités : les ajouts couvrent le tutorat, les stages, les étudiants, les groupes et les aménagements.
-SOURCES : erp_back/src/main/java/fr/iut_unilim/erp_back/entity (relations @ManyToOne/@OneToMany), comptage vs nbillaud1/sae_erp.
+Le modèle logique de données, centré sur le cœur métier (les entités Sécurité et Structure sont référencées par clés étrangères : universityDepartmentID, pathID, connection_id).
+• [clic] Pédagogie : Resource, Skill et Sae sont reliés par les tables d'association à clé composite (ResourceSkill, SaeSkill) portant l'année universitaire et le coefficient. ResourceSheet porte la fiche ressource, liée à la ressource, à ses heures (1..1) et à la MCCC.
+• [clic] MCCC & heures : Mccc associe une ressource, un parcours (pathID) et une année (contrainte unique), avec un bloc CourseHours en 1..1 (CM, TD, TP, DS, projet, alternance) et des coefficients par compétence via McccSkill (UK mcccID, skillID).
+• [clic] Note organisationnelle : OrganisationalNote lie un enseignant (Teacher) à une ressource (UK teacherID, resourceID) avec le booléen isManager qui désigne l'enseignant référent.
+On est passés de ${EVOLUTION.entitiesBefore} à ${EVOLUTION.entitiesNow} entités : les ajouts couvrent aussi le tutorat, les stages, les étudiants, les groupes et l'organigramme.
+SOURCES : erp_back/src/main/java/fr/iut_unilim/erp_back/entity (relations JPA et contraintes @UniqueConstraint), comptage vs nbillaud1/sae_erp.
 `}>
-      <Frame kicker="Architecture · données" title="Le modèle de données, simplifié">
+      <Frame kicker="Architecture · données (MLD)" title="Modèle de données : Pédagogie, MCCC et Notes">
         <Mcd />
       </Frame>
     </Slide>
