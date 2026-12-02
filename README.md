@@ -18,7 +18,9 @@ npm run dev            # http://localhost:5173  (ou : npm run build && npm run p
 | Dossier | Rôle |
 |---|---|
 | `notes/` | `analyse.md` (analyse du code et de git), `plan.md` (plan minuté + grille du radar), `script_demo.md` (texte de la démo), `questions_jury.md` |
-| `src/` | `App.tsx` (diapos + notes orateur), `diagrams/` (SVG animés), `data/chiffres.ts` (tous les chiffres affichés, avec leur source) |
+| `src/sections/` | **Les diapos + notes orateur**, un fichier par partie du sommaire (`00-ouverture` … `08-bilan`) |
+| `src/components/` | Briques réutilisables : `Frame` (mise en page), `Card` (carte, `reveal` = apparaît au clic), `Hero`, `Media`, `BeforeAfterTable` |
+| `src/` | `App.tsx` (config reveal.js + ordre des sections), `diagrams/` (SVG animés), `data/` (`chiffres.ts` sourcés, `sommaire.ts`, `contributions.ts`), `lib/` (helpers des notes) |
 | `public/assets/` | `gif/` (4 GIF de l'application), `video/demo.mp4`, `maquettes/`, `captures/` |
 | `export/` | PDF de secours, `diagrammes/` (chaque diagramme animé en GIF + MP4 pour PowerPoint / Google Slides) |
 | `scripts/` | Playwright + ffmpeg : captures, export PDF, export des diagrammes, enregistrement de la démo |
