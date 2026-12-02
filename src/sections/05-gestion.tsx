@@ -22,17 +22,17 @@ SOURCES : GitHub Projects SAE-BUT-3-ERP « ERP-Alexandre » et « IUT'Xpress Pro
   );
 }
 
-/** Frise et activité */
+/** Frise du projet */
 function Planning() {
   return (
     <Slide notes={n`
 ORATEUR : Mathis · 1:00 (cumul 21:45)
-• [clic] La frise : on a repris le code le 3 septembre, créé l'organisation GitHub le 14, fusionné la connexion CAS mi-octobre, mis en production le tutorat et les stages le 13 novembre, et le TAC le 25.
-• [clic] L'activité monte fortement à partir d'octobre. Le pic de 236 commits correspond à la semaine de la mise en production. La semaine 44, sans aucun commit, correspond à [À COMPLÉTER : vacances ?]. On ne lit pas ces chiffres comme un classement : un commit ne vaut pas un autre.
-[À COMPLÉTER : planning prévu au départ, pour comparer prévu / réel]
-SOURCES : git log du fork IUT-Xpress-A (commits par semaine ISO depuis le 01/09/2026) ; dates des PR GitHub.
+• [clic] Septembre – octobre, la mise en place : reprise du code le 3/09, organisation GitHub et forks le 14, passage du front à Tailwind le 21, première fusion dans le dépôt commun le 2/10 (import/export CSV, parcours), CI/CD avec Sonar le 5, connexion CAS fusionnée le 15 (PR #58), docker compose le 22.
+• [clic] Novembre, les fonctionnalités : refonte de la MCCC le 3/11, notes organisationnelles le 12 (PR #13), mise en production du tutorat et des stages le 13, import/export CSV le 17 (PR #19), TAC le 25 (PR #20). Aujourd'hui, la mi-parcours ; la date de fin reste à fixer.
+[À COMPLÉTER : planning prévu au départ, pour comparer prévu / réel · date de fin]
+SOURCES : git log du fork IUT-Xpress-A (1er commit ou fusion de chaque sujet, équipes A + N) ; dates des PR GitHub. Docker : docker-compose.yml ajouté le 22/10 (nginx dès le 07/10).
 `}>
-      <Frame kicker="Gestion de projet" title="Planning réel et activité" source="historique git, PR GitHub">
+      <Frame kicker="Gestion de projet" title="Planning réel" source="historique git, PR GitHub">
         <Timeline />
       </Frame>
     </Slide>
