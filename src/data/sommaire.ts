@@ -1,11 +1,11 @@
-/** Parties de la présentation et leurs orateurs (diapo Sommaire). Un fichier par partie dans src/sections/. */
-export const SOMMAIRE: [partie: string, orateurs: string][] = [
-  ['Contexte', 'Hugo'],
-  ['Analyse du besoin', 'Adam · Mathis · Anton'],
-  ['Projets candidats et choix', 'Alexandre'],
-  ["Ce qu'on en a fait", 'Adam · Tous · Hugo'],
-  ['Gestion de projet', 'Mathis'],
-  ["Utilisation de l'IA", 'Tous'],
-  ['Démonstration', 'Adam'],
-  ['Ce qui reste', 'Anton'],
+/** Parties de la présentation et contenu résumé (diapo Sommaire). Un fichier par partie dans src/sections/. */
+export const SOMMAIRE: [partie: string, detail: string][] = [
+  ['Contexte', "Un ERP à partir de l'existant"],
+  ['Analyse du besoin', 'Profils · maquettes · CI/CD'],
+  ['Pistes envisagées et choix', 'Comparatif · radar · IUT-Xpress'],
+  ["Ce qu'on en a fait", 'Reprise · ajouts · MLD'],
+  ['Gestion de projet', 'Kanban · forks & PR · planning'],
+  ["Utilisation de l'IA", 'Retours individuels par membre'],
+  ['Démonstration', 'Scénario de bout en bout'],
+  ['Bilan à mi-parcours', 'Fait · en cours · à faire'],
 ];

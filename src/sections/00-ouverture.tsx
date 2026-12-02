@@ -29,11 +29,11 @@ ORATEUR : Hugo · 0:30 (cumul 0:45)
 `}>
       <Frame kicker="Sommaire" title="Notre déroulé">
         <ol className="toc">
-          {SOMMAIRE.map(([part, who], i) => (
+          {SOMMAIRE.map(([part, detail], i) => (
             <li key={part}>
               <span className="toc-num">{String(i + 1).padStart(2, '0')}</span>
               <span className="toc-part">{part}</span>
-              <span className="toc-who">{who}</span>
+              <span className="toc-who">{detail}</span>
             </li>
           ))}
         </ol>
