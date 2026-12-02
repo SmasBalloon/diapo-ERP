@@ -40,21 +40,53 @@ function AntigravityIcon() {
   );
 }
 
-/** Logo associé à un outil (recherche par préfixe du nom, insensible à la casse). */
-const IMAGE_LOGOS: [prefix: string, src: string][] = [['claude', '/assets/logos/claude.svg']];
-const ICON_LOGOS: [prefix: string, icon: () => React.JSX.Element][] = [
-  ['gemini', GeminiIcon],
-  ['antigravity', AntigravityIcon],
+type BadgeTheme = { bg: string; color: string; border: string };
+
+const PROVIDER_THEME: Record<'anthropic' | 'google' | 'openai' | 'copilot' | 'mistral', BadgeTheme> = {
+  anthropic: { bg: '#fbe6e7', color: '#96111a', border: '#f1c4c6' },
+  google: { bg: '#ffffff', color: '#1f1e1d', border: 'var(--line-soft)' },
+  openai: { bg: '#e6f4ef', color: '#0f5132', border: '#b8dfd0' },
+  copilot: { bg: '#eef2f8', color: '#1f2937', border: '#cfd8e6' },
+  mistral: { bg: '#fff0dc', color: '#8a4500', border: '#f5cf9b' },
+};
+
+type OutilSpec = {
+  prefixes: string[];
+  theme: BadgeTheme;
+  imgSrc?: string;
+  icon?: () => React.JSX.Element;
+};
+
+/** Logo et couleur associés à un outil selon son éditeur (recherche par préfixe, insensible à la casse). */
+const OUTIL_SPECS: OutilSpec[] = [
+  { prefixes: ['claude'], theme: PROVIDER_THEME.anthropic, imgSrc: '/assets/logos/claude.svg' },
+  { prefixes: ['gemini'], theme: PROVIDER_THEME.google, icon: GeminiIcon },
+  { prefixes: ['antigravity'], theme: PROVIDER_THEME.google, icon: AntigravityIcon },
+  { prefixes: ['chatgpt', 'openai', 'gpt', 'codex'], theme: PROVIDER_THEME.openai },
+  { prefixes: ['copilot', 'github'], theme: PROVIDER_THEME.copilot },
+  { prefixes: ['mistral', 'le chat'], theme: PROVIDER_THEME.mistral },
 ];
 
 function OutilBadge({ name }: { name: string }) {
   const lower = name.toLowerCase();
-  const imgSrc = IMAGE_LOGOS.find(([p]) => lower.startsWith(p))?.[1];
-  const Icon = ICON_LOGOS.find(([p]) => lower.startsWith(p))?.[1];
+  const spec = OUTIL_SPECS.find((s) => s.prefixes.some((p) => lower.startsWith(p)));
+  const Icon = spec?.icon;
   return (
-    <span className="chip brand" style={{ fontWeight: 700, gap: 10 }}>
-      {imgSrc && <img src={imgSrc} alt="" style={{ width: 26, height: 26, margin: 0, border: 0, boxShadow: 'none', background: 'none' }} />}
-      {!imgSrc && Icon && <Icon />}
+    <span
+      className="chip"
+      style={{
+        fontWeight: 700,
+        gap: 10,
+        padding: '4px 14px',
+        background: spec?.theme.bg ?? 'var(--line-soft)',
+        color: spec?.theme.color ?? 'var(--ink)',
+        border: `2px solid ${spec?.theme.border ?? 'transparent'}`,
+      }}
+    >
+      {spec?.imgSrc && (
+        <img src={spec.imgSrc} alt="" style={{ width: 26, height: 26, margin: 0, border: 0, boxShadow: 'none', background: 'none' }} />
+      )}
+      {!spec?.imgSrc && Icon && <Icon />}
       {name}
     </span>
   );
