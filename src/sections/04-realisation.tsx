@@ -1,8 +1,9 @@
-import { Fragment, Slide } from '@revealjs/react';
+import { Fragment, Slide, Stack } from '@revealjs/react';
 import BeforeAfterTable from '../components/BeforeAfterTable';
+import { Media } from '../components/Media';
 import { Frame } from '../components/Frame';
 import Mcd from '../diagrams/Mcd';
-import { CONTRIBUTIONS } from '../data/contributions';
+import { CONTRIBUTIONS, type Contribution } from '../data/contributions';
 import { EVOLUTION, SONAR_NOW } from '../data/chiffres';
 import { mmss, n } from '../lib/notes';
 
@@ -77,28 +78,57 @@ SOURCES : comparaison nbillaud1/sae_erp (03/09) et fork IUT-Xpress-A.
   );
 }
 
-/** Une diapo par membre (contenu dans src/data/contributions.ts, à valider par chacun) */
-function Contributions() {
+/** Diapo des ajouts d'un membre : ses cartes. */
+function ContributionSlide({ who, title, cards }: Contribution, i: number) {
   return (
-    <>
-      {CONTRIBUTIONS.map(({ who, title, cards }, i) => (
-        <Slide key={who} notes={n`
+    <Slide key={who} notes={n`
 ORATEUR : ${who} · 0:45 (cumul ${mmss(14 * 60 + 30 + 45 * (i + 1))})
 Présenter ses ajouts, une carte après l'autre.
 SOURCE : git log du fork IUT-Xpress-A depuis le 01/09/2026 (commits de ${who}).
 `}>
-          <Frame kicker={`Ce qu'on a ajouté · ${who}`} title={title}>
-            <div className="contrib">
-              {cards.map(([h, p]) => (
-                <div key={h} className="card">
-                  <h3>{h}</h3>
-                  <p>{p}</p>
-                </div>
-              ))}
+      <Frame kicker={`Ce qu'on a ajouté · ${who}`} title={title}>
+        <div className="contrib">
+          {cards.map(([h, p]) => (
+            <div key={h} className="card">
+              <h3>{h}</h3>
+              <p>{p}</p>
             </div>
-          </Frame>
-        </Slide>
-      ))}
+          ))}
+        </div>
+      </Frame>
+    </Slide>
+  );
+}
+
+/** Sous-diapo (↓) : un GIF de l'application qui montre une des contributions. */
+function GifSlide({ who, gif }: Contribution) {
+  if (!gif) return null;
+  return (
+    <Slide notes={n`
+ORATEUR : ${who} · sous-diapo
+${gif.notes}
+`}>
+      <Frame kicker={`Ce qu'on a ajouté · ${who}`} title={gif.title}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
+          <Media src={gif.src} label={gif.label} width={880} height={495} />
+          <p className="small muted">{gif.caption}</p>
+        </div>
+      </Frame>
+    </Slide>
+  );
+}
+
+/** Une diapo par membre (contenu dans src/data/contributions.ts, à valider par chacun).
+ *  Si le membre a un `gif`, sa diapo devient une pile verticale : cartes, puis GIF en dessous. */
+function Contributions() {
+  return (
+    <>
+      {CONTRIBUTIONS.map((c, i) => c.gif ? (
+        <Stack key={c.who}>
+          {ContributionSlide(c, i)}
+          <GifSlide {...c} />
+        </Stack>
+      ) : ContributionSlide(c, i))}
     </>
   );
 }

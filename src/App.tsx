@@ -33,6 +33,7 @@ export default function App() {
         center: false,
         showNotes: false,
         pdfSeparateFragments: true,
+        navigationMode: 'linear', // → et espace passent aussi par les sous-diapos (↓)
       }}
       onReady={(deck) => {
         // Exposé pour les scripts Playwright (capture, export PDF, vérification)

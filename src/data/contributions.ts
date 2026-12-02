@@ -1,5 +1,13 @@
 /** Ajouts de chaque membre de l'équipe A, pré-remplis depuis les commits du fork (à valider par chacun). */
-export const CONTRIBUTIONS: { who: string; title: string; cards: [string, string][] }[] = [
+export type Contribution = {
+  who: string;
+  title: string;
+  cards: [string, string][];
+  /** Sous-diapo (↓) avec un GIF de l'application. */
+  gif?: { title: string; src: string; label: string; caption: string; notes: string };
+};
+
+export const CONTRIBUTIONS: Contribution[] = [
   {
     who: 'Hugo',
     title: 'Tests, sauvegarde et tutorat',
@@ -29,6 +37,15 @@ export const CONTRIBUTIONS: { who: string; title: string; cards: [string, string
       ['Notes organisationnelles', 'création · options filtrées (enseignants, vacataires) · back et front'],
       ['Front', 'passage à Tailwind et TypeScript · notifications et dialogues · tests JWT, PDF, MCCC'],
     ],
+    gif: {
+      title: "L'organigramme du département",
+      src: '/assets/gif/organigramme.gif',
+      label: 'GIF organigramme (node scripts/gifs.mjs organigramme)',
+      caption: 'importer les tâches · les consulter par case · ajouter, relier et déplacer des cases',
+      notes: `• L'organigramme du département : chaque case est un rôle (chef de département, direction des études, référents…), avec les personnes qui l'occupent.
+• En lecture, un clic sur une case affiche ses tâches. Les tâches sont importées depuis un fichier Excel et rattachées aux cases par mots-clés.
+• En modification : on ajoute une case, on la renomme, on choisit les enseignants, on la relie à une autre en glissant une poignée, et on la déplace. « Terminer » enregistre, « Annuler » abandonne tout.`,
+    },
   },
   {
     who: 'Anton',
