@@ -1,17 +1,40 @@
 import { Slide } from '@revealjs/react';
 import { Frame } from '../components/Frame';
-import { IA_RETOURS } from '../data/ia';
+import { IA_RETOURS, type IaTexte } from '../data/ia';
 import { mmss, n } from '../lib/notes';
 
-function IaCard({ title, text, dot, brand = false }: { title: string; text: string; dot: string; brand?: boolean }) {
+function IaCard({ title, text, dot, brand = false }: { title: string; text: IaTexte; dot: string; brand?: boolean }) {
+  const items = Array.isArray(text) ? text.filter(Boolean) : text ? [text] : [];
   return (
     <div className={brand ? 'card brand' : 'card'} style={{ padding: '18px 24px', display: 'flex', flexDirection: 'column' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
         <span className="dot" style={{ background: dot }} />
         <h3 style={{ margin: 0, fontSize: 28 }}>{title}</h3>
       </div>
-      {text ? <p>{text}</p> : <p className="todo">[À COMPLÉTER]</p>}
+      {items.length === 0 ? (
+        <p className="todo">[À COMPLÉTER]</p>
+      ) : Array.isArray(text) ? (
+        <ul style={{ margin: 0, paddingLeft: 24, display: 'flex', flexDirection: 'column', gap: 6 }}>
+          {items.map((t) => <li key={t}>{t}</li>)}
+        </ul>
+      ) : (
+        <p>{text}</p>
+      )}
     </div>
+  );
+}
+
+/** Logo associé à un outil (recherche par préfixe du nom, insensible à la casse). */
+const LOGOS: [prefix: string, src: string][] = [['claude', '/assets/logos/claude.svg']];
+const logoFor = (outil: string) => LOGOS.find(([p]) => outil.toLowerCase().startsWith(p))?.[1];
+
+function OutilBadge({ name }: { name: string }) {
+  const logo = logoFor(name);
+  return (
+    <span className="chip brand" style={{ fontWeight: 700, gap: 10 }}>
+      {logo && <img src={logo} alt="" style={{ width: 26, height: 26, margin: 0, border: 0, boxShadow: 'none', background: 'none' }} />}
+      {name}
+    </span>
   );
 }
 
@@ -33,9 +56,9 @@ Retour individuel de ${m.who} sur l'utilisation de l'IA :
           <Frame
             kicker={`Utilisation de l'IA · ${m.who}`}
             title={
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 18 }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
                 <span>Retour d'expérience — {m.who}</span>
-                {m.outils && <span className="chip brand" style={{ fontWeight: 700 }}>{m.outils}</span>}
+                {m.outils.map((o) => <OutilBadge key={o} name={o} />)}
               </span>
             }
           >
