@@ -45,12 +45,12 @@ export const IA_RETOURS: IaRetour[] = [
   },
   {
     who: 'Mathis',
-    outils: [],
-    quand: [],
-    comment: [],
-    pourquoi: [],
-    utile: [],
-    aRefaire: [],
+    outils: ['Claude Opus 5.5', 'Claude Design'],
+    quand: ['maquettes', 'Refactoring Frontend'],
+    comment: ['Claude Opus 5.5 pour le développement', 'Claude Design pour les maquettes', 'Claude CLI'],
+    pourquoi: ['Gains de temps', 'Relecture et refactoring indispensables', 'Fail de sécurité sur le code généré'],
+    utile: ['Oui, gros gain de temps'],
+    aRefaire: ['Completement'],
   },
   {
     who: 'Anton',
