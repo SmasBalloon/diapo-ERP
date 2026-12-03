@@ -63,11 +63,11 @@ export const IA_RETOURS: IaRetour[] = [
   },
   {
     who: 'Alexandre',
-    outils: [],
-    quand: [],
-    comment: [],
-    pourquoi: [],
-    utile: [],
-    aRefaire: [],
+    outils: ['Claude Sonnet 5.5'],
+    quand: ['Reprise du projet', 'CRUD'],
+    comment: ['Claude Sonnet 5.5 pour le développement accéléré des CRUD', 'Relecture systématique du code généré'],
+    pourquoi: ['Gains de temps', 'Relecture et refactoring indispensables surtout pour le CSS'],
+    utile: ['Oui, gros gain de temps'],
+    aRefaire: ['Bien sûr car cela est devenu un outil indispensable'],
   },
 ];
