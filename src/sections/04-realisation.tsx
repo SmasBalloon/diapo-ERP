@@ -138,24 +138,84 @@ SOURCES : comparaison nbillaud1/sae_erp (03/09) et fork IUT-Xpress-A.
 }
 
 /** Diapo des ajouts d'un membre : ses cartes. */
-function ContributionSlide({ who, title, cards }: Contribution, i: number) {
+function ContributionSlide({ who, title, cards, images }: Contribution, i: number) {
   return (
-    <Slide key={who} notes={n`
+    <Slide key={`${who}-${i}`} notes={n`
 ORATEUR : ${who} · 0:45 (cumul ${mmss(14 * 60 + 30 + 45 * (i + 1))})
 Présenter ses ajouts, une carte après l'autre.
 SOURCE : git log du fork IUT-Xpress-A depuis le 01/09/2026 (commits de ${who}).
 `}>
       <Frame kicker={`Ce qu'on a ajouté · ${who}`} title={title}>
-        <div className="contrib">
-          {cards.map(([h, p]) => (
-            <div key={h} className="card">
-              <h3>{h}</h3>
-              <p>{p}</p>
-            </div>
+        {images ? (
+          <div className="contrib-images">
+            {images.map((image, imageIndex) => (
+              <div key={image.src} className={`contrib-image contrib-image-${imageIndex + 1}`}>
+                <Media
+                  src={image.src}
+                  label={image.label}
+                  width={imageIndex === 0 ? 1080 : 380}
+                  height={imageIndex === 0 ? 490 : 440}
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="contrib">
+            {cards.map(([h, p]) => (
+              <div key={h} className="card">
+                <h3>{h}</h3>
+                <p>{p}</p>
+              </div>
+            ))}
+          </div>
+        )}
+      </Frame>
+    </Slide>
+  );
+}
+
+function ContributionImageStep({ who, title, images, step }: {
+  who: string;
+  title: string;
+  images: NonNullable<Contribution['images']>;
+  step: number;
+}) {
+  return (
+    <Slide key={`${who}-image-${step}`} notes={n`
+ORATEUR : ${who} · 0:45
+${step === 0 ? 'Page d’aide. Flèche bas : ouvrir la modale d’ajout.' : step === 1 ? 'Modale d’ajout. Flèche bas : afficher la modale de retrait.' : 'Modale de retrait.'}
+`}>
+      <Frame kicker={`Ce qu'on a ajouté · ${who}`} title={title}>
+        <div className="contrib-images">
+          {images.map((image, imageIndex) => (
+            imageIndex <= step && (
+              <div key={image.src} className={`contrib-image contrib-image-${imageIndex + 1}`}>
+                <Media
+                  src={image.src}
+                  label={image.label}
+                  width={imageIndex === 0 ? 1080 : 380}
+                  height={imageIndex === 0 ? 490 : 440}
+                />
+              </div>
+            )
           ))}
         </div>
       </Frame>
     </Slide>
+  );
+}
+
+function ContributionImagesStack({ who, title, images }: {
+  who: string;
+  title: string;
+  images: NonNullable<Contribution['images']>;
+}) {
+  return (
+    <Stack key={who}>
+      {images.map((_, step) => (
+        <ContributionImageStep key={`${who}-step-${step}`} who={who} title={title} images={images} step={step} />
+      ))}
+    </Stack>
   );
 }
 
@@ -187,6 +247,8 @@ function Contributions() {
           {ContributionSlide(c, i)}
           <GifSlide {...c} />
         </Stack>
+      ) : c.images ? (
+        <ContributionImagesStack key={c.who} who={c.who} title={c.title} images={c.images} />
       ) : ContributionSlide(c, i))}
     </>
   );

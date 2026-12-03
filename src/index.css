@@ -157,3 +157,10 @@ body { background: var(--paper); }
 /* Ajouts par personne */
 .contrib { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; }
 .contrib .card { padding: 20px 26px; }
+.contrib-images { height: 100%; position: relative; }
+.contrib-image { position: absolute; }
+.contrib-image-1 { left: 50%; top: 0; width: 1080px; height: 490px; transform: translateX(-50%); z-index: 1; }
+.contrib-image-2 { left: -8px; bottom: -14px; z-index: 2; }
+.contrib-image-3 { right: -8px; bottom: -14px; z-index: 2; }
+.contrib-image-1 .media { width: 1080px; height: 490px; }
+.contrib-image-2 .media, .contrib-image-3 .media { width: 380px; height: 440px; }

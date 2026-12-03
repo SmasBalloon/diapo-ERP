@@ -3,6 +3,7 @@ export type Contribution = {
   who: string;
   title: string;
   cards: [string, string][];
+  images?: { src: string; label: string }[];
   /** Sous-diapo (↓) avec un GIF de l'application. */
   gif?: { title: string; src: string; label: string; caption: string; notes: string };
 };
@@ -26,6 +27,16 @@ export const CONTRIBUTIONS: Contribution[] = [
       ['Aide', 'refonte de la page /help · contacts d’aide (back)'],
       ['Navigation', 'bouton « Retour » · pied de page de recherche · en-têtes prénom / nom'],
       ['Tests du back', 'RoleService · RankService · CourseHoursService · CriticalConcept'],
+    ],
+  },
+  {
+    who: 'Adam',
+    title: 'Navigation, pages d’erreur et aide',
+    cards: [],
+    images: [
+      { src: '/assets/captures/adam-aide-page.png', label: 'Page Service d’aide' },
+      { src: '/assets/captures/adam-aide-ajouter.png', label: 'Ajout d’un contact d’aide' },
+      { src: '/assets/captures/adam-aide-retirer.png', label: 'Retrait d’un contact d’aide' },
     ],
   },
   {
