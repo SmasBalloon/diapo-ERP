@@ -3,7 +3,7 @@ import { Fragment, Slide, Stack } from '@revealjs/react';
 import { Media } from '../components/Media';
 import { Frame } from '../components/Frame';
 import Mcd from '../diagrams/Mcd';
-import { CONTRIBUTIONS, type Contribution } from '../data/contributions';
+import { CONTRIBUTIONS, type Contribution, type SousDiapo } from '../data/contributions';
 import { EVOLUTION, SONAR_NOW } from '../data/chiffres';
 import { mmss, n } from '../lib/notes';
 
@@ -222,6 +222,8 @@ function ContributionImagesStack({ who, title, images }: {
 
 /** Sous-diapo (↓) : un GIF de l'application qui montre une des contributions. */
 function GifSlide({ who, gif }: Contribution) {
+/** Sous-diapo (↓) : un GIF ou une capture de l'application qui montre une des contributions. */
+function GifSlide({ who, gif }: { who: string; gif?: SousDiapo }) {
   if (!gif) return null;
   return (
     <Slide notes={n`
@@ -329,14 +331,17 @@ SOURCES : capture SonarQube Cloud (Graph type: Coverage, oct. → nov. 2026) ; g
 }
 
 /** Une diapo par membre (contenu dans src/data/contributions.ts, à valider par chacun).
- *  Si le membre a un `gif`, sa diapo devient une pile verticale : cartes, puis GIF en dessous. */
+ *  Si le membre a un `gif` ou une `capture`, sa diapo devient une pile verticale : cartes, puis GIF / capture en dessous. */
 function Contributions() {
   return (
     <>
+      {CONTRIBUTIONS.map((c, i) => c.gif || c.capture ? (
+        <Stack key={c.who}>
       {CONTRIBUTIONS.map((c, i) => c.gif ? (
         <Stack key={`${c.who}-${i}`}>
           {ContributionSlide(c, i)}
-          <GifSlide {...c} />
+          <GifSlide who={c.who} gif={c.gif} />
+          <GifSlide who={c.who} gif={c.capture} />
         </Stack>
       ) : c.images ? (
         <ContributionImagesStack key={`${c.who}-${i}`} who={c.who} title={c.title} images={c.images} />
