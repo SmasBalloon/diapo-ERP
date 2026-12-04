@@ -1,11 +1,15 @@
 /** Ajouts de chaque membre de l'équipe A, pré-remplis depuis les commits du fork (à valider par chacun). */
+export type SousDiapo = { title: string; src: string; label: string; caption: string; notes: string };
+
 export type Contribution = {
   who: string;
   title: string;
   cards: [string, string][];
   images?: { src: string; label: string }[];
   /** Sous-diapo (↓) avec un GIF de l'application. */
-  gif?: { title: string; src: string; label: string; caption: string; notes: string };
+  gif?: SousDiapo;
+  /** Sous-diapo (↓) avec une capture d'écran de l'application. */
+  capture?: SousDiapo;
 };
 
 export const CONTRIBUTIONS: Contribution[] = [
@@ -67,6 +71,16 @@ export const CONTRIBUTIONS: Contribution[] = [
       ['Import / export CSV', 'coefficients · rappels · journal d’amélioration continue'],
       ['Utilisateurs', 'compte créé à la 1re connexion CAS · vue tableau · modification en masse'],
     ],
+    capture: {
+      title: "Tableau d'amélioration continue",
+      src: '/assets/captures/tac.png',
+      label: "capture du tableau d'amélioration continue",
+      caption: 'observations · filtres origine, thématique, statut · import / export Excel',
+      notes: `• Le tableau d'amélioration continue regroupe les observations et dysfonctionnements remontés au département (audits, enquêtes de satisfaction, réclamations…).
+• En haut, le décompte par statut : clôturées, en cours, pas d'action engagée, non renseigné.
+• On filtre par origine, thématique et statut, et on change le statut directement dans le tableau.
+• Import et export Excel, avec un modèle à télécharger pour préparer l'import.`,
+    },
   },
   {
     who: 'Alexandre',
