@@ -1,3 +1,4 @@
+import { Fragment as ReactFragment } from 'react';
 import { Fragment, Slide, Stack } from '@revealjs/react';
 import { Media } from '../components/Media';
 import { Frame } from '../components/Frame';
@@ -237,18 +238,113 @@ ${gif.notes}
   );
 }
 
+/** Diapo visuelle dédiée aux tests et à la qualité back (Hugo). */
+function HugoCouverture() {
+  return (
+    <Slide notes={n`
+ORATEUR : Hugo · sous-diapo visuelle
+• Pour illustrer la montée en charge des tests : voici la courbe de couverture SonarQube d'octobre à fin novembre.
+• On part de 0 ligne couverte (1 seul test au départ) pour arriver à près de 8 700 lignes couvertes sur ~9 900, avec ${SONAR_NOW.coverage} de couverture sur le nouveau code et ${EVOLUTION.testsNow} méthodes @Test dans ${EVOLUTION.testFilesNow} fichiers.
+• Sur l'ensemble des deux équipes, j'ai contribué à 37 commits sur erp_back/src/test (services permissions, connexion, MCCC, ressources, fiches, SAE, compétences, mails, sauvegarde…).
+• En complément de SonarQube et JaCoCo, j'ai aussi ajouté PMD et SpotBugs dans build.gradle le 13/11 pour renforcer l'analyse statique en CI.
+SOURCES : capture SonarQube Cloud (Graph type: Coverage, oct. → nov. 2026) ; git log erp_back/src/test (notes/analyse.md) ; build.gradle (13/11/2026).
+`}>
+      <Frame
+        kicker="Ce qu'on a ajouté · Hugo"
+        title="Couverture de tests et qualité back"
+        source="SonarQube Cloud (oct. → nov. 2026) · git log IUT-Xpress-A"
+      >
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: '730px 1fr',
+            gap: 24,
+            alignItems: 'center',
+            height: '100%',
+            paddingBottom: 18,
+          }}
+        >
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+              <span className="chip ok">SonarQube · Coverage</span>
+              <span className="small muted">0 → ~8,7k lignes couvertes</span>
+            </div>
+            <Media
+              src="/assets/captures/sonar-coverage-evolution.png"
+              label="Courbe SonarQube d'évolution de la couverture de tests"
+              width={730}
+              height={441}
+            />
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <div
+              className="card"
+              style={{ padding: '16px 22px', borderColor: '#b9dcbb', background: '#f4faf4' }}
+            >
+              <div
+                style={{
+                  fontSize: 38,
+                  fontWeight: 800,
+                  lineHeight: 1.05,
+                  color: 'var(--ok)',
+                  fontVariantNumeric: 'tabular-nums',
+                }}
+              >
+                {EVOLUTION.testsBefore} → {EVOLUTION.testsNow} @Test
+              </div>
+              <p className="small muted" style={{ marginTop: 6 }}>
+                {EVOLUTION.testFilesNow} fichiers · {SONAR_NOW.coverage} sur le nouveau code
+              </p>
+            </div>
+
+            <div className="card brand" style={{ padding: '16px 22px' }}>
+              <div
+                style={{
+                  fontSize: 38,
+                  fontWeight: 800,
+                  lineHeight: 1.05,
+                  color: 'var(--brand)',
+                  fontVariantNumeric: 'tabular-nums',
+                }}
+              >
+                37 commits
+              </div>
+              <p className="small muted" style={{ marginTop: 6 }}>
+                sur <code>src/test</code> · 1<sup>er</sup> contributeur (A + N)
+              </p>
+            </div>
+
+            <div className="card" style={{ padding: '16px 22px' }}>
+              <h3 style={{ fontSize: 28, marginBottom: 6 }}>Analyse statique en CI</h3>
+              <p className="small muted">
+                Ajout de <strong>PMD</strong> et <strong>SpotBugs</strong> dans Gradle (13/11) + JaCoCo
+              </p>
+            </div>
+          </div>
+        </div>
+      </Frame>
+    </Slide>
+  );
+}
+
 /** Une diapo par membre (contenu dans src/data/contributions.ts, à valider par chacun).
  *  Si le membre a un `gif`, sa diapo devient une pile verticale : cartes, puis GIF en dessous. */
 function Contributions() {
   return (
     <>
       {CONTRIBUTIONS.map((c, i) => c.gif ? (
-        <Stack key={c.who}>
+        <Stack key={`${c.who}-${i}`}>
           {ContributionSlide(c, i)}
           <GifSlide {...c} />
         </Stack>
       ) : c.images ? (
-        <ContributionImagesStack key={c.who} who={c.who} title={c.title} images={c.images} />
+        <ContributionImagesStack key={`${c.who}-${i}`} who={c.who} title={c.title} images={c.images} />
+      ) : c.who === 'Hugo' ? (
+        <ReactFragment key={`${c.who}-${i}`}>
+          {ContributionSlide(c, i)}
+          <HugoCouverture />
+        </ReactFragment>
       ) : ContributionSlide(c, i))}
     </>
   );
