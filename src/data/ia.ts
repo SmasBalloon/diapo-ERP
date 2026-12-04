@@ -36,12 +36,12 @@ export const IA_RETOURS: IaRetour[] = [
   },
   {
     who: 'Adam',
-    outils: [],
-    quand: [],
-    comment: [],
-    pourquoi: [],
-    utile: [],
-    aRefaire: [],
+    outils: ['Copilot', 'Gemini'],
+    quand: ['Documentation', 'Problèmes complexes', 'Tâches simples et répétitives', 'Explicitation'],
+    comment: ['Github Copilot, pour déléguer', 'Microsoft Copilot, pour se documenter', 'Gemini web, pour resoudre des problèmes complexes'],
+    pourquoi: ['Monter en compétence','Peu de confiance' , 'Gagner du temps', 'Aider à la compréhension'],
+    utile: ['Oui, si utilisation calculée et réfléchie'],
+    aRefaire: ['Oui, pour monter en compétence', 'Non, pour gagner du temps'],
   },
   {
     who: 'Mathis',

@@ -5,17 +5,27 @@ import { mmss, n } from '../lib/notes';
 
 function GeminiIcon() {
   return (
+    <svg width={24} height={24} viewBox="0 0 24 24" aria-hidden="true" style={{ flex: 'none', fill: '#8b5cf6' }}>
+      <path
+        d="M12 0.5C12 6.85 17.15 12 23.5 12C17.15 12 12 17.15 12 23.5C12 17.15 6.85 12 0.5 12C6.85 12 12 6.85 12 0.5Z"
+      />
+    </svg>
+  );
+}
+
+function CopilotIcon() {
+  return (
     <svg width={24} height={24} viewBox="0 0 24 24" aria-hidden="true" style={{ flex: 'none' }}>
       <defs>
-        <linearGradient id="gemini-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#1c69ff" />
-          <stop offset="55%" stopColor="#8e75ff" />
-          <stop offset="100%" stopColor="#d96570" />
+        <linearGradient id="copilot-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#00a4ef" />
+          <stop offset="50%" stopColor="#7f4fff" />
+          <stop offset="100%" stopColor="#ff5c8a" />
         </linearGradient>
       </defs>
       <path
-        d="M12 0.5C12 6.85 17.15 12 23.5 12C17.15 12 12 17.15 12 23.5C12 17.15 6.85 12 0.5 12C6.85 12 12 6.85 12 0.5Z"
-        fill="url(#gemini-grad)"
+        d="M7.1 3.5c-2.5 0-4.2 2.5-3.3 4.9l3.2 8.8c.5 1.4 1.8 2.3 3.3 2.3h1.3l2.1-5.8-2.9-8a3.4 3.4 0 0 0-3.7-2.2Zm9.8 0c-1.5 0-2.8.9-3.3 2.3l-2.1 5.8 2.9 8h1.3c1.5 0 2.8-.9 3.3-2.3l3.2-8.8c.9-2.4-.8-5-3.3-5h-2Z"
+        fill="url(#copilot-grad)"
       />
     </svg>
   );
@@ -62,8 +72,8 @@ const OUTIL_SPECS: OutilSpec[] = [
   { prefixes: ['claude'], theme: PROVIDER_THEME.anthropic, imgSrc: '/assets/logos/claude.svg' },
   { prefixes: ['gemini'], theme: PROVIDER_THEME.google, icon: GeminiIcon },
   { prefixes: ['antigravity'], theme: PROVIDER_THEME.google, icon: AntigravityIcon },
+  { prefixes: ['copilot', 'github'], theme: PROVIDER_THEME.copilot, icon: CopilotIcon },
   { prefixes: ['chatgpt', 'openai', 'gpt', 'codex'], theme: PROVIDER_THEME.openai },
-  { prefixes: ['copilot', 'github'], theme: PROVIDER_THEME.copilot },
   { prefixes: ['mistral', 'le chat'], theme: PROVIDER_THEME.mistral },
 ];
 
