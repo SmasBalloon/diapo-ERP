@@ -221,7 +221,6 @@ function ContributionImagesStack({ who, title, images }: {
 }
 
 /** Sous-diapo (↓) : un GIF de l'application qui montre une des contributions. */
-function GifSlide({ who, gif }: Contribution) {
 /** Sous-diapo (↓) : un GIF ou une capture de l'application qui montre une des contributions. */
 function GifSlide({ who, gif }: { who: string; gif?: SousDiapo }) {
   if (!gif) return null;
@@ -336,12 +335,10 @@ function Contributions() {
   return (
     <>
       {CONTRIBUTIONS.map((c, i) => c.gif || c.capture ? (
-        <Stack key={c.who}>
-      {CONTRIBUTIONS.map((c, i) => c.gif ? (
         <Stack key={`${c.who}-${i}`}>
           {ContributionSlide(c, i)}
-          <GifSlide who={c.who} gif={c.gif} />
-          <GifSlide who={c.who} gif={c.capture} />
+          {c.gif && <GifSlide who={c.who} gif={c.gif} />}
+          {c.capture && <GifSlide who={c.who} gif={c.capture} />}
         </Stack>
       ) : c.images ? (
         <ContributionImagesStack key={`${c.who}-${i}`} who={c.who} title={c.title} images={c.images} />
