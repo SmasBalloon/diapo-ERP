@@ -49,8 +49,11 @@ if (run('utilisateur-theme')) await record('utilisateur-theme', async (page, mar
   await sleep(500);
   await click(page, page.getByText('Ajouter un utilisateur'));
   await type(page, page.locator('#username'), 'demo.vacataire');
+  await type(page, page.locator('#firstname'), 'Alex', { delay: 20 });
+  await type(page, page.locator('#lastname'), 'Durand', { delay: 20 });
+  await type(page, page.locator('#mail'), 'alex.durand@demo.local', { delay: 20 });
   await select(page, page.locator('#role'), { label: 'Vacataire' });
-  await select(page, page.locator('#edit-iut'), { index: 1 });
+  await click(page, page.locator('label').filter({ hasText: 'Informatique — IUT de Limoges' }).locator('input[type=checkbox]'));
   await click(page, page.getByRole('button', { name: 'Créer' }));
   await sleep(1600);
   await goto(page, '/settings');

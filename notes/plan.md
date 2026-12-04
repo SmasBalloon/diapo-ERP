@@ -25,7 +25,7 @@
 | 16 | Gestion de projet | Kanban, forks + PR, rapport hebdomadaire | Cartes qui glissent vers Done | Mathis | 1:30 | 21:30 |
 | 17 | Planning réel et activité | Frise + commits par semaine | Frise qui se dessine, barres | Mathis | 1:00 | 22:30 |
 | 18 | Utilisation de l'IA | **[À COMPLÉTER : consignes à venir]** + leçon gest-iut + préparation avec Claude Code | — | Adam | 2:00 | 24:30 |
-| 19 | Démonstration | Vidéo de 2 min, sans son, bandeaux 1 à 9 (`notes/script_demo.md`) | Vidéo | Hugo puis Alexandre | 3:30 | 28:00 |
+| 19 | Démonstration | Vidéo de 1 min 40, sans son, bandeaux 1 à 4 (`notes/script_demo.md`) | Vidéo | Hugo puis Alexandre | 3:30 | 28:00 |
 | 20 | Bilan et suite | Fait / en cours / à faire | Cartes + **GIF utilisateur + thème sombre** | Anton | 1:30 | 29:30 |
 | 21 | Questions | — | — | Tous | — | — |
 

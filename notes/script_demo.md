@@ -1,34 +1,30 @@
 # Script de la démonstration — vidéo `public/assets/video/demo.mp4`
 
-- **Durée :** 2 min (1 280 × 720, sans son). Des bandeaux numérotés de 1 à 9 apparaissent en bas de l'écran.
-- **Commentaire en direct :** Hugo pour les étapes 1 à 5 (partie administrateur), Alexandre pour les étapes 6 à 9 (partie enseignant, puis validation).
-- **Environnement filmé :** application IUT-Xpress, dépôt commun, branche `dev`, profil Spring `dev` (connexion test sans CAS), **base de démonstration neuve**, MCCC **fictive** importée au préalable (`scripts/donnees-demo/mccc-demo.csv`).
+- **Durée :** 1 min 40 (1 280 × 720, sans son). Des bandeaux numérotés de 1 à 4 apparaissent en bas de l'écran.
+- **Trame :** un professeur se connecte, il remplit une fiche ressource, il la relit, il la valide.
+- **Commentaire en direct :** Hugo pour les étapes 1 et 2, Alexandre pour les étapes 3 et 4.
+- **Environnement filmé :** application IUT-Xpress, dépôt commun, branche `dev`, profil Spring `dev` (connexion test sans CAS), **base de démonstration neuve**. Préparé hors caméra par `scripts/preparer-donnees.mjs` : MCCC **fictive** importée, enseignant de démo (Camille Martin, fictif) créé et désigné **référent** de R1.01, ce qui lui donne le droit de remplir *et* de valider la fiche.
 - **Rejouer l'enregistrement :** `IUTX_DIR=../IUT-Xpress ./scripts/enregistrer-tout.sh` (voir la fin du document).
 
 | # | Minutage | À l'écran | À dire en direct | Qui |
 |---|---|---|---|---|
-| 1 | 0:00 → 0:07 | L'administrateur se connecte et arrive sur l'accueil (6 tuiles) | « On se connecte en administrateur. En production, cette étape passe par le CAS de l'université. Ici, on est en mode développement, avec un compte de test. L'accueil propose six modules. » | Hugo |
-| 2 | 0:07 → 0:23 | Gestion des utilisateurs → « Ajouter un utilisateur » → `demo.enseignant`, rôle Professeur, IUT | « Premier besoin : créer le compte d'un enseignant. On choisit son rôle, ici Professeur. Un enseignant doit obligatoirement être rattaché à un IUT, et l'application le vérifie. » | Hugo |
-| 3 | 0:23 → 0:30 | Notes organisationnelles → « Ajouter un enseignant » : fiche enseignant du département | « On crée ensuite sa fiche enseignant pour le département : statut, interventions en BUT, activité par année. » | Hugo |
-| 4 | 0:30 → 0:40 | Écran « Notes organisationnelles » (celui de la maquette) → équipe pédagogique de R1.01 → ajout comme **référent** | « Voici l'écran issu de notre maquette Claude Design. On rattache l'enseignant à la ressource R1.01, comme référent. C'est ce lien qui lui donnera le droit de remplir la fiche. » | Hugo |
-| 5 | 0:40 → 0:50 | Gestion des rôles → Professeur → activer « Gestion des MCCC » → Enregistrer | « Et voici les permissions configurables : on donne au rôle Professeur l'accès aux MCCC, juste en cochant une case. Sans modifier le code et sans redéployer. » | Hugo |
-| 6 | 0:50 → 1:04 | Connexion de l'enseignant : 2 tuiles (Fiche ressources, MCCC), puis le tableau MCCC (UE, coefficients, heures) | « L'enseignant se connecte. Il ne voit que ce qui le concerne : ses fiches et les MCCC qu'on vient de lui ouvrir. Dans les MCCC, on retrouve par UE les ressources, leurs coefficients et leurs heures. » | Alexandre |
-| 7 | 1:04 → 1:26 | Fiche ressources → Remplir → R1.01 : année 2026, heures CM/TD/TP/DS, contenus, retour pédagogique → « Valider la saisie » → « Sauvegarde réussie » | « Il remplit sa fiche : les heures de CM, TD, TP et DS, avec le total calculé automatiquement, puis le contenu de chaque type d'enseignement et son bilan. Il enregistre. » | Alexandre |
-| 8 | 1:26 → 1:49 | Retour de l'administrateur → Gestion des fiches ressources → R1.01 « À valider » → Valider → « Validée » → Export PDF | « Côté administration, la fiche arrive avec le statut "à valider". On la valide, puis on l'exporte en PDF : c'est le document qui sert à l'IUT. » | Alexandre |
-| 9 | 1:49 → 2:00 | Paramètres → thème sombre → accueil en sombre | « Pour finir, un point d'ergonomie : l'interface existe aussi en thème sombre. » | Alexandre |
+| 1 | 0:00 → 0:11 | Le professeur se connecte et arrive sur son accueil : Fiches ressources, MCCC, IUT et parcours | « Un professeur se connecte. En production, cette étape passe par le CAS de l'université ; ici, on est en mode développement avec un compte de test. Il ne voit que ce qui le concerne : ses fiches ressources et les MCCC. » | Hugo |
+| 2 | 0:11 → 0:58 | Fiches ressources → Remplir → R1.01 : année 2026, heures CM/TD/TP/DS, contenus, retour pédagogique → « Valider la saisie » → « Sauvegarde réussie » | « Il remplit la fiche de R1.01 : les heures de CM, TD, TP et DS, avec le total calculé automatiquement, puis le contenu de chaque type d'enseignement et son bilan. Il enregistre. » | Hugo |
+| 3 | 0:58 → 1:21 | Gestion des fiches ressources → R1.01 → page de consultation, qu'il fait défiler section par section | « Avant de valider, il relit sa fiche en consultation : volume horaire, contenu pédagogique, bilans. S'il voit une erreur, le bouton "Modifier la fiche" le ramène au formulaire. » | Alexandre |
+| 4 | 1:21 → 1:41 | « Valider la fiche » → confirmation → badge « Fiche validée » | « Comme il est référent de la ressource, il peut la valider lui-même. Une confirmation, et la fiche passe au statut "validée" : elle n'est plus modifiable. » | Alexandre |
 
-**Transition vers le bilan (Alexandre) :** « Voilà le parcours complet, de la création du compte jusqu'au PDF. Anton va maintenant faire le bilan. »
+**Transition vers le bilan (Alexandre) :** « Voilà le parcours d'un professeur, de la connexion à la fiche validée. Anton va maintenant faire le bilan. »
 
 ## Conseils pour le jour J
 
-- Lancez la vidéo dès l'arrivée sur la diapo (bouton ▶). Si le rythme est trop rapide, mettez en pause (espace, ou clic sur la vidéo) aux étapes 4, 5 et 7.
+- Lancez la vidéo dès l'arrivée sur la diapo (bouton ▶). Si le rythme est trop rapide, mettez en pause (espace, ou clic sur la vidéo) aux étapes 2 et 3.
 - **Plan B :** si la vidéo ne se lit pas dans le navigateur, ouvrez directement `public/assets/video/demo.mp4` (ou la copie dans `dist/` après `npm run build`).
 - **Questions possibles sur la démo :** voir `notes/questions_jury.md`, notamment le n° 4 (connexion sans CAS en dev) et le n° 15 (bugs rencontrés).
 
 ## Points à connaître (vus en préparant la démo)
 
 - Les heures de la MCCC ne préremplissent pas la fiche ressource : l'enseignant les ressaisit (issue #256, ouverte).
-- Le PDF journalise « MCCC introuvable pour la ressource R1.01 » et utilise des valeurs par défaut pour la partie MCCC.
+- L'en-tête de l'application charge la liste des départements et des parcours pour tous les rôles. Sans les droits « Gestion des départements » et « Afficher les parcours », un professeur voit des notifications rouges (403) à chaque page. La base de démo donne ces deux droits au rôle Professeur (`scripts/preparer-donnees.mjs`) : c'est pourquoi la tuile « IUT et parcours » apparaît sur son accueil.
 - Le bandeau du département affiche parfois le mauvais IUT (Bordeaux au lieu de Limoges), ce qui correspond aux issues #279 et #280.
 - Les heures et coefficients de la MCCC de démo sont **fictifs**. Seuls les codes et intitulés viennent du programme national.
 

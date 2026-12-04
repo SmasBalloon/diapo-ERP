@@ -32,7 +32,7 @@ const OVERLAY = () => {
       #__demo-cursor { position: fixed; z-index: 2147483647; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%;
         background: rgba(212,114,0,.35); border: 3px solid #d47200; pointer-events: none; transition: transform .12s; left: -50px; top: -50px; }
       #__demo-cursor.down { transform: scale(.7); background: rgba(212,114,0,.7); }
-      #__demo-caption { position: fixed; z-index: 2147483646; left: 50%; bottom: 26px; transform: translateX(-50%); max-width: 80%;
+      #__demo-caption { position: fixed; z-index: 2147483646; left: 50%; bottom: 96px; transform: translateX(-50%); max-width: 80%;
         background: rgba(31,30,29,.92); color: #fff; font: 600 22px/1.3 system-ui, sans-serif; padding: 12px 22px; border-radius: 14px;
         box-shadow: 0 8px 24px rgba(0,0,0,.25); opacity: 0; transition: opacity .35s; pointer-events: none; text-align: center; }
       #__demo-caption.on { opacity: 1; }
@@ -64,25 +64,62 @@ export async function launch({ video = null, width = 1280, height = 720 } = {}) 
   return { browser, ctx, page, t0 };
 }
 
+/** Rythme des interactions (modifiable par un scénario : la vidéo de démo ralentit tout). */
+export const pace = { click: 350, steps: 18, scrollMs: 0 };
+
+/**
+ * Défilement animé de la fenêtre (easing), de `dy` pixels ou jusqu'à `to`. Attend la fin de l'animation.
+ * Remplace les sauts instantanés, illisibles en vidéo.
+ */
+export async function smoothScroll(page, { dy = 0, to = null, ms = 1200 } = {}) {
+  await page.evaluate(([dy, to, ms]) => new Promise((done) => {
+    const from = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const target = Math.max(0, Math.min(max, to ?? from + dy));
+    if (Math.abs(target - from) < 2) return done();
+    const t0 = performance.now();
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const step = (now) => {
+      const t = Math.min(1, (now - t0) / ms);
+      window.scrollTo(0, from + (target - from) * ease(t));
+      if (t < 1) requestAnimationFrame(step); else done();
+    };
+    requestAnimationFrame(step);
+  }), [dy, to, ms]);
+}
+
+/** Si l'élément sort de l'écran, défile en douceur pour le centrer (quand pace.scrollMs > 0). */
+async function bringIntoView(page, locator) {
+  if (!pace.scrollMs) return;
+  const delta = await locator.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    const margin = 110; // en-tête et pied de page fixes
+    if (r.top >= margin && r.bottom <= window.innerHeight - margin) return 0;
+    return r.top + r.height / 2 - window.innerHeight / 2;
+  });
+  if (Math.abs(delta) > 2) await smoothScroll(page, { dy: delta, ms: Math.min(1800, Math.max(600, Math.abs(delta) * 1.4)) });
+}
+
 /** Déplace le curseur visible jusqu'à l'élément puis clique. */
-export async function click(page, locator, { pause = 350 } = {}) {
+export async function click(page, locator, { pause = pace.click } = {}) {
   await locator.waitFor({ state: 'visible' });
+  await bringIntoView(page, locator);
   await locator.scrollIntoViewIfNeeded();
   const box = await locator.boundingBox();
-  if (box) await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 18 });
+  if (box) await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: pace.steps });
   await sleep(pause);
   await locator.click();
 }
 
 /** Saisie visible, caractère par caractère. */
 export async function type(page, locator, text, { delay = 45 } = {}) {
-  await click(page, locator, { pause: 150 });
+  await click(page, locator, { pause: Math.round(pace.click / 2) });
   await locator.fill('');
   await locator.pressSequentially(text, { delay });
 }
 
 export async function select(page, locator, option) {
-  await click(page, locator, { pause: 150 });
+  await click(page, locator, { pause: Math.round(pace.click / 2) });
   await locator.selectOption(option);
 }
 
