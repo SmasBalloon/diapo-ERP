@@ -55,7 +55,6 @@ export default function Radar() {
           </g>
         ))}
         <text x={0} y={300} fontSize={24} className="t-muted">Notes /5 tirées du comparatif</text>
-        <text x={0} y={332} fontSize={24} className="t-muted">(grille dans les notes orateur)</text>
       </g>
     </svg>
   );

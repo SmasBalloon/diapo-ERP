@@ -46,11 +46,11 @@ export const IA_RETOURS: IaRetour[] = [
   {
     who: 'Mathis',
     outils: ['Claude Opus 5.5', 'Claude Design'],
-    quand: ['maquettes', 'Refactoring Frontend'],
+    quand: ['Maquettes', 'Refactoring Frontend'],
     comment: ['Claude Opus 5.5 pour le développement', 'Claude Design pour les maquettes', 'Claude CLI'],
-    pourquoi: ['Gains de temps', 'Relecture et refactoring indispensables', 'Fail de sécurité sur le code généré'],
+    pourquoi: ['Gains de temps', 'Relecture et refactoring indispensables', 'Failles de sécurité sur le code généré'],
     utile: ['Oui, gros gain de temps'],
-    aRefaire: ['Completement'],
+    aRefaire: ['Complètement'],
   },
   {
     who: 'Anton',
@@ -59,7 +59,7 @@ export const IA_RETOURS: IaRetour[] = [
     comment: ['Claude Opus 5.5 pour le développement', 'Claude Design pour les maquettes'],
     pourquoi: ['Comprendre le projet plus vite', 'Prendre en main les nouvelles technologies'],
     utile: ['Oui, gros gain de temps', 'Relecture et refactoring indispensables'],
-    aRefaire: ['Fournir tout le contexte du projet en détailles', 'Décrire le design système'],
+    aRefaire: ['Fournir tout le contexte du projet en détail', 'Décrire le design system'],
   },
   {
     who: 'Alexandre',
