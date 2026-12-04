@@ -164,3 +164,12 @@ body { background: var(--paper); }
 .contrib-image-3 { right: -8px; bottom: -14px; z-index: 2; }
 .contrib-image-1 .media { width: 1080px; height: 490px; }
 .contrib-image-2 .media, .contrib-image-3 .media { width: 380px; height: 440px; }
+
+/* Pointeur laser piloté depuis le téléphone (src/lib/telecommande.ts) */
+.reveal .slides > .tc-laser {
+  position: absolute; left: -20px; top: -20px; width: 40px; height: 40px; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 18%, #ff2a2a 30%, #ff2a2a99 55%, transparent 72%);
+  box-shadow: 0 0 22px 8px #ff2a2a66; pointer-events: none; z-index: 1000;
+  transition: transform 60ms linear;
+}
+.reveal .slides > .tc-laser[hidden] { display: none; }

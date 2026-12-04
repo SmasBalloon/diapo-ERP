@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#1a0a0c" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Télécommande · IUT-Xpress</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="bar">
+        <span id="dot" class="dot" title="Connexion"></span>
+        <span id="count" class="count">–/–</span>
+        <span id="speaker" class="speaker" hidden></span>
+        <button id="pause" class="chip" type="button">Écran noir</button>
+      </header>
+
+      <section class="clock">
+        <button id="timer" class="timer" type="button" aria-label="Démarrer / mettre en pause le chrono">0:00</button>
+        <div class="target">
+          <span id="delta" class="delta"></span>
+          <span id="goal" class="goal"></span>
+        </div>
+        <button id="reset" class="chip ghost" type="button">↺</button>
+      </section>
+
+      <section class="current">
+        <div id="kicker" class="kicker"></div>
+        <h1 id="title">En attente du diaporama…</h1>
+        <div id="frags" class="frags"></div>
+      </section>
+
+      <section id="stage" class="stage" hidden>
+        <iframe id="mirror" title="Diapo affichée sur le PC" tabindex="-1"></iframe>
+        <div id="touch" class="touch" aria-label="Toucher pour pointer sur la diapo"></div>
+      </section>
+
+      <section id="notes" class="notes"></section>
+
+      <div id="nextline" class="nextline"></div>
+
+      <nav class="controls">
+        <button id="prev" class="btn prev" type="button" aria-label="Précédent">◀</button>
+        <button id="next" class="btn next" type="button">Suivant ▶</button>
+      </nav>
+      <nav class="tools">
+        <button id="jump" class="chip ghost" type="button">☰ Aller à…</button>
+        <button id="pointer" class="chip ghost" type="button">🔴 Pointeur</button>
+        <button id="smaller" class="chip ghost" type="button" aria-label="Texte plus petit">A−</button>
+        <button id="bigger" class="chip ghost" type="button" aria-label="Texte plus grand">A+</button>
+      </nav>
+    </div>
+
+    <dialog id="sheet" class="sheet">
+      <header><strong>Aller à</strong><button id="close" class="chip ghost" type="button">Fermer</button></header>
+      <ol id="list"></ol>
+    </dialog>
+
+    <div id="banner" class="banner" hidden></div>
+
+    <script type="module" src="/src/remote/main.ts"></script>
+  </body>
+</html>

@@ -11,6 +11,7 @@ npm run dev            # http://localhost:5173  (ou : npm run build && npm run p
 ```
 
 - `→` / `espace` : étape suivante (chaque diagramme s'anime au clic) · `S` : vue orateur (notes, minutage, sources) · `F` : plein écran · `Échap` : vue d'ensemble.
+- **Télécommande sur téléphone** : `npm run telecommande` (ou `npm run build && npm run preview -- --host`), puis scanner le QR code affiché dans le terminal ou sur `http://localhost:5173/__remote/qr`. Le PC et le téléphone doivent être sur le même Wi-Fi (sinon : partage de connexion du téléphone). Bouton **🔴 Pointeur** : la diapo s'affiche sur le téléphone ; le doigt posé dessus fait apparaître un pointeur laser au même endroit sur le PC, qui disparaît quand on lève le doigt. La clé du QR code est dans `.telecommande-key` (non commitée) : la supprimer pour en générer une nouvelle.
 - Plan B : `export/soutenance-mi-parcours-secours.pdf` (une page par étape d'animation) et `export/demo.mp4`.
 
 ## Contenu

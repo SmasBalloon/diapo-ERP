@@ -3,6 +3,7 @@ import RevealNotes from 'reveal.js/plugin/notes';
 import 'reveal.js/reveal.css';
 
 import { playSmil } from './lib/playSmil';
+import { connectTelecommande } from './lib/telecommande';
 
 // Une section = une partie du sommaire = un fichier dans src/sections/.
 // Pour modifier une diapo, ouvrir le fichier de sa partie.
@@ -15,6 +16,13 @@ import Gestion from './sections/05-gestion'; //        kanban · frise
 import IA from './sections/06-ia';
 import Demo from './sections/07-demo';
 import Fin from './sections/08-bilan'; //              bilan · questions
+
+// Copie de la diapo affichée dans la télécommande (remote.html) : pas de commandes, pas de transitions,
+// et jamais le « mode défilement » que reveal.js active sur les petits écrans (il ignore les clics).
+const MIRROR = new URLSearchParams(location.search).has('mirror');
+const mirrorConfig = MIRROR
+  ? { controls: false, progress: false, slideNumber: false, keyboard: false, touch: false, hash: false, transition: 'none', backgroundTransition: 'none', scrollActivationWidth: 0 } as const
+  : {};
 
 export default function App() {
   return (
@@ -34,10 +42,12 @@ export default function App() {
         showNotes: false,
         pdfSeparateFragments: true,
         navigationMode: 'linear', // → et espace passent aussi par les sous-diapos (↓)
+        ...mirrorConfig,
       }}
       onReady={(deck) => {
         // Exposé pour les scripts Playwright (capture, export PDF, vérification)
         (window as unknown as { Reveal: unknown }).Reveal = deck;
+        connectTelecommande(deck); // pilotage depuis le téléphone (remote.html)
       }}
       onFragmentShown={(e) => {
         const ev = e as unknown as { fragment?: Element; fragments?: Element[] };

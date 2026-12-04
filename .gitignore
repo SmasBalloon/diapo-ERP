@@ -29,3 +29,6 @@ export/etapes/
 export/.webm/
 export/logs/
 *.marks.json
+
+# Clé de la télécommande (dans le QR code)
+.telecommande-key
