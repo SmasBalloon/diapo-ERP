@@ -92,4 +92,14 @@ export const CONTRIBUTIONS: Contribution[] = [
       ['Sauvegarde', 'pages de sauvegarde avec import / export · dialogues de confirmation'],
     ],
   },
+  {
+    who: 'Alexandre',
+    title: 'Design de la page des associations des équipes pédagogiques',
+    cards: [
+    ],
+    images: [
+      { src: '/assets/captures/alex_note_orga.png', label: 'Page des associations des équipes pédagogiques' },
+      { src: '/assets/captures/alex_note_orga_modal.png', label: 'Modal d’ajout d’une association' },
+    ],
+  }
 ];
