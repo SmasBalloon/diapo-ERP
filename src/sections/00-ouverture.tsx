@@ -9,7 +9,8 @@ function Titre() {
   return (
     <Slide notes={n`
 ORATEUR : Hugo · 0:15 (cumul 0:15)
-« Bonjour. Nous sommes l'équipe A du projet IUT-Xpress : Mathis, Anton, Hugo, Adam et Alexandre. Nous allons vous présenter où nous en sommes à mi-parcours de la SAE ERP. »
+- Présentation de l'équipe A (Mathis, Anton, Hugo, Adam, Alexandre)
+- Objet : soutenance de mi-parcours SAE ERP · projet IUT-Xpress
 `}>
       <Hero kicker="SAE · BUT Informatique 3 · Soutenance de mi-parcours" title="IUT-Xpress">
         <h3 style={{ marginTop: 14, fontWeight: 600 }}>L'ERP de gestion pédagogique de l'IUT</h3>
@@ -25,7 +26,8 @@ function Sommaire() {
   return (
     <Slide notes={n`
 ORATEUR : Hugo · 0:30 (cumul 0:45)
-« Voici notre déroulé : le contexte, l'analyse du besoin, les trois projets qu'on a comparés et celui qu'on a retenu, ce qu'on en a fait, notre organisation, la place de l'IA, une démonstration, puis ce qui reste à faire. Chacun présentera sa partie. »
+- Annonce rapide des 8 parties du déroulé
+- Répartition de la parole entre les membres de l'équipe
 `}>
       <Frame kicker="Sommaire" title="Notre déroulé">
         <ol className="toc">

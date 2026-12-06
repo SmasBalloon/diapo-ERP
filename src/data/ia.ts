@@ -31,8 +31,8 @@ export const IA_RETOURS: IaRetour[] = [
       'Gain de temps (code sans logique métier lourde)',
       'Éviter de se perdre dans les docs',
     ],
-    utile: ['Oui'],
-    aRefaire: ['Antigravity dès le début (contexte plus large)'],
+    utile: ['Oui, gros gain de temps'],
+    aRefaire: ["Antigravity dès le début (pour s'adapter au code existant de lui-même)"],
   },
   {
     who: 'Adam',

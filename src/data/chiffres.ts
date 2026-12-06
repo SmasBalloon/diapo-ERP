@@ -6,6 +6,7 @@
  * GIT  = historique du fork SAE-BUT-3-ERP/IUT-Xpress-A
  * GH   = GitHub Projects de l'organisation SAE-BUT-3-ERP (30/11/2026)
  * SONAR = capture SonarQube fournie le 30/11/2026 (nouveau code depuis le 07/10/2026)
+ * TEST  = relevé Gradle/JaCoCo du 06/12/2026 (964 tests exécutés, 0 échec, 125 fichiers de test, 8 668 / 9 724 lignes couvertes = 89,1 %)
  */
 
 export type ProjectKey = 'xpress' | 'gest' | 'sync';
@@ -63,9 +64,9 @@ export const EVOLUTION = {
   javaLinesBefore: 6909,
   javaLinesNow: 21530,
   testFilesBefore: 1,
-  testFilesNow: 107,
+  testFilesNow: 125,
   testsBefore: 1,
-  testsNow: 793,
+  testsNow: 964,
   entitiesBefore: 22,
   entitiesNow: 46,
   controllersBefore: 13,
@@ -76,7 +77,7 @@ export const EVOLUTION = {
   permissions: 17,
 };
 
-export const SONAR_NOW = { newIssues: 102, coverage: '81,6 %', duplication: '0,43 %', hotspots: 0, since: '07/10/2026' };
+export const SONAR_NOW = { newIssues: 102, coverage: '89,1 %', duplication: '0,43 %', hotspots: 0, since: '07/10/2026' };
 
 /** GIT — commits par semaine ISO, fork A (équipes A + N, historique commun), depuis le 01/09/2026 */
 export const COMMITS_PER_WEEK: [string, number][] = [

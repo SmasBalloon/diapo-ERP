@@ -27,7 +27,7 @@ function Faiblesses() {
     <Slide notes={n`
 ORATEUR : Adam · 1:30 (cumul 14:00)
 On l'a choisi en connaissant ses faiblesses. Voici ce qu'on en a fait.
-• [clic] Tests : on partait de 1 seul test. Aujourd'hui, le back a ${EVOLUTION.testFilesNow} fichiers de test et ${EVOLUTION.testsNow} méthodes @Test. Sonar mesure ${SONAR_NOW.coverage} de couverture sur le nouveau code. Ces chiffres comptent le travail des deux équipes. Il reste à tester le front : 0 test pour l'instant.
+• [clic] Tests : on partait de 1 seul test. Aujourd'hui, le back a ${EVOLUTION.testFilesNow} fichiers de test et ${EVOLUTION.testsNow} tests exécutés (0 échec). JaCoCo mesure ${SONAR_NOW.coverage} de couverture lignes. Ces chiffres comptent le travail des deux équipes. Il reste à tester le front : 0 test pour l'instant.
 • [clic] Qualité : Sonar tourne dans la CI GitHub Actions, avec PMD et SpotBugs depuis le 13/11. Soyons honnêtes : la quality gate est encore en échec, avec ${SONAR_NOW.newIssues} issues sur le nouveau code. C'est notre prochaine priorité. La duplication est à ${SONAR_NOW.duplication}.
 • [clic] Responsive : la carte « Responsive design » est en review sur notre tableau.
 SOURCES : comptage dans erp_back/src/test (30/11) vs nbillaud1/sae_erp ; capture SonarQube (nouveau code depuis le ${SONAR_NOW.since}) ; .github/workflows/ci.yml ; build.gradle ; GitHub Projects équipe A.
@@ -40,7 +40,7 @@ SOURCES : comptage dans erp_back/src/test (30/11) vs nbillaud1/sae_erp ; capture
             <div />
             <div className="small muted" style={{ fontWeight: 800 }}>AUJOURD'HUI</div>
           </div>
-          <AvantApres label="Tests" before={`${EVOLUTION.testsBefore} test`} after={`${EVOLUTION.testsNow} @Test · ${SONAR_NOW.coverage} de couverture`} />
+          <AvantApres label="Tests" before={`${EVOLUTION.testsBefore} test`} after={`${EVOLUTION.testsNow} tests · ${SONAR_NOW.coverage} de couverture`} />
           <AvantApres label="Qualité" before="284 issues Sonar" after={`Sonar + PMD + SpotBugs en CI · ${SONAR_NOW.newIssues} issues à traiter`} />
           <AvantApres label="Responsive" before="non fait" after="en review" />
         </div>
@@ -244,11 +244,10 @@ function HugoCouverture() {
   return (
     <Slide notes={n`
 ORATEUR : Hugo · sous-diapo visuelle
-• Pour illustrer la montée en charge des tests : voici la courbe de couverture SonarQube d'octobre à fin novembre.
-• On part de 0 ligne couverte (1 seul test au départ) pour arriver à près de 8 700 lignes couvertes sur ~9 900, avec ${SONAR_NOW.coverage} de couverture sur le nouveau code et ${EVOLUTION.testsNow} méthodes @Test dans ${EVOLUTION.testFilesNow} fichiers.
-• Sur l'ensemble des deux équipes, j'ai contribué à 37 commits sur erp_back/src/test (services permissions, connexion, MCCC, ressources, fiches, SAE, compétences, mails, sauvegarde…).
-• En complément de SonarQube et JaCoCo, j'ai aussi ajouté PMD et SpotBugs dans build.gradle le 13/11 pour renforcer l'analyse statique en CI.
-SOURCES : capture SonarQube Cloud (Graph type: Coverage, oct. → nov. 2026) ; git log erp_back/src/test (notes/analyse.md) ; build.gradle (13/11/2026).
+- Courbe SonarQube : montée en charge de la couverture (oct. → fin nov.)
+- Chiffres : 0 → 8 668 / 9 724 lignes couvertes (${SONAR_NOW.coverage} JaCoCo) · ${EVOLUTION.testsNow} tests (0 échec) · ${EVOLUTION.testFilesNow} fichiers
+- Contribution perso : 37 commits sur erp_back/src/test (permissions, connexion, MCCC, ressources, fiches, SAE, compétences, mails, sauvegarde…)
+SOURCES : capture SonarQube Cloud (Graph type: Coverage, oct. → nov. 2026) ; git log erp_back/src/test (notes/analyse.md).
 `}>
       <Frame
         kicker="Ce qu'on a ajouté · Hugo"
@@ -268,7 +267,7 @@ SOURCES : capture SonarQube Cloud (Graph type: Coverage, oct. → nov. 2026) ; g
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
               <span className="chip ok">SonarQube · Coverage</span>
-              <span className="small muted">0 → ~8,7k lignes couvertes</span>
+              <span className="small muted">0 → 8 668 / 9 724 lignes couvertes</span>
             </div>
             <Media
               src="/assets/captures/sonar-coverage-evolution.png"
@@ -292,10 +291,10 @@ SOURCES : capture SonarQube Cloud (Graph type: Coverage, oct. → nov. 2026) ; g
                   fontVariantNumeric: 'tabular-nums',
                 }}
               >
-                {EVOLUTION.testsBefore} → {EVOLUTION.testsNow} @Test
+                {EVOLUTION.testsBefore} → {EVOLUTION.testsNow} tests
               </div>
               <p className="small muted" style={{ marginTop: 6 }}>
-                {EVOLUTION.testFilesNow} fichiers · {SONAR_NOW.coverage} sur le nouveau code
+                {EVOLUTION.testFilesNow} fichiers · {SONAR_NOW.coverage} de couverture (JaCoCo)
               </p>
             </div>
 
@@ -313,13 +312,6 @@ SOURCES : capture SonarQube Cloud (Graph type: Coverage, oct. → nov. 2026) ; g
               </div>
               <p className="small muted" style={{ marginTop: 6 }}>
                 sur <code>src/test</code> · 1<sup>er</sup> contributeur (A + N)
-              </p>
-            </div>
-
-            <div className="card" style={{ padding: '16px 22px' }}>
-              <h3 style={{ fontSize: 28, marginBottom: 6 }}>Analyse statique en CI</h3>
-              <p className="small muted">
-                Ajout de <strong>PMD</strong> et <strong>SpotBugs</strong> dans Gradle (13/11) + JaCoCo
               </p>
             </div>
           </div>
@@ -369,11 +361,11 @@ function ModeleDonnees() {
   return (
     <Slide notes={n`
 ORATEUR : Hugo · 1:00 (cumul 19:15)
-Le modèle logique de données, centré sur le cœur métier (les entités Sécurité et Structure sont référencées par clés étrangères : universityDepartmentID, pathID, connection_id).
-• [clic] Pédagogie : Resource, Skill et Sae sont reliés par les tables d'association à clé composite (ResourceSkill, SaeSkill) portant l'année universitaire et le coefficient. ResourceSheet porte la fiche ressource, liée à la ressource, à ses heures (1..1) et à la MCCC.
-• [clic] MCCC & heures : Mccc associe une ressource, un parcours (pathID) et une année (contrainte unique), avec un bloc CourseHours en 1..1 (CM, TD, TP, DS, projet, alternance) et des coefficients par compétence via McccSkill (UK mcccID, skillID).
-• [clic] Note organisationnelle : OrganisationalNote lie un enseignant (Teacher) à une ressource (UK teacherID, resourceID) avec le booléen isManager qui désigne l'enseignant référent.
-On est passés de ${EVOLUTION.entitiesBefore} à ${EVOLUTION.entitiesNow} entités : les ajouts couvrent aussi le tutorat, les stages, les étudiants, les groupes et l'organigramme.
+- Périmètre du MLD : cœur métier (Sécurité & Structure référencées par FK : universityDepartmentID, pathID, connection_id)
+- [clic] Pédagogie : Resource / Skill / Sae + tables d'association à clé composite (ResourceSkill, SaeSkill : année, coeff) + ResourceSheet (heures 1..1, MCCC)
+- [clic] MCCC & heures : Mccc (ressource + pathID + année, UK) · CourseHours 1..1 (CM, TD, TP, DS, projet, alternance) · McccSkill (coeff/compétence)
+- [clic] Note organisationnelle : OrganisationalNote (Teacher ↔ Resource, UK) + isManager (référent)
+- Évolution : ${EVOLUTION.entitiesBefore} → ${EVOLUTION.entitiesNow} entités (ajouts : tutorat, stages, étudiants, groupes, organigramme)
 SOURCES : erp_back/src/main/java/fr/iut_unilim/erp_back/entity (relations JPA et contraintes @UniqueConstraint), comptage vs nbillaud1/sae_erp.
 `}>
       <Frame kicker="Architecture · données (MLD)" title="Modèle de données : Pédagogie, MCCC et Notes">
