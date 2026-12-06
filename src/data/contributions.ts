@@ -27,10 +27,10 @@ export const CONTRIBUTIONS: Contribution[] = [
     who: 'Adam',
     title: 'Navigation, pages d’erreur et aide',
     cards: [
-      ['Pages d’erreur', '404 et 403 redessinées · redirection automatique vers l’accueil'],
-      ['Aide', 'refonte de la page /help · contacts d’aide (back)'],
-      ['Navigation', 'bouton « Retour » · pied de page de recherche · en-têtes prénom / nom'],
       ['Tests du back', 'RoleService · RankService · CourseHoursService · CriticalConcept'],
+      ['Pages d’erreur', '404 et 403 redessinées · redirection automatique vers l’accueil'],
+      ['Navigation', 'bouton « Retour » · pied de page de recherche · en-têtes prénom / nom'],
+      ['Aide', 'refonte de la page /help · contacts d’aide (back)'],
     ],
   },
   {
