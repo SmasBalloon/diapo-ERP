@@ -252,7 +252,6 @@ SOURCES : capture SonarQube Cloud (Graph type: Coverage, oct. → nov. 2026) ; g
       <Frame
         kicker="Ce qu'on a ajouté · Hugo"
         title="Couverture de tests et qualité back"
-        source="SonarQube Cloud (oct. → nov. 2026) · git log IUT-Xpress-A"
       >
         <div
           style={{
@@ -344,18 +343,6 @@ function Contributions() {
   );
 }
 
-/** Diapo blanche */
-function DiapoBlanche() {
-  return (
-    <Slide notes={n`
-ORATEURS : Tous · 0:00 (cumul 18:15)
-Diapo blanche.
-`}>
-      <div />
-    </Slide>
-  );
-}
-
 /** Modèle de données (MLD) */
 function ModeleDonnees() {
   return (
@@ -382,7 +369,6 @@ export default function Realisation() {
       <Faiblesses />
       <Reprise />
       <Contributions />
-      <DiapoBlanche />
       <ModeleDonnees />
     </>
   );

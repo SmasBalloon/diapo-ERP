@@ -15,7 +15,7 @@ ORATEUR : Mathis · 1:30 (cumul 20:45)
 [À COMPLÉTER : outil de communication, fréquence des réunions, rôles dans l'équipe]
 SOURCES : GitHub Projects SAE-BUT-3-ERP « ERP-Alexandre » et « IUT'Xpress Project » (30/11/2026) ; PR des forks.
 `}>
-      <Frame kicker="Gestion de projet" title="Kanban, forks et pull requests" source="GitHub Projects, 30/11/2026">
+      <Frame kicker="Gestion de projet" title="Kanban, forks et pull requests">
         <Kanban />
       </Frame>
     </Slide>
@@ -32,7 +32,7 @@ ORATEUR : Mathis · 1:00 (cumul 21:45)
 [À COMPLÉTER : planning prévu au départ, pour comparer prévu / réel · date de fin]
 SOURCES : git log du fork IUT-Xpress-A (1er commit ou fusion de chaque sujet, équipes A + N) ; dates des PR GitHub. Docker : docker-compose.yml ajouté le 22/10 (nginx dès le 07/10).
 `}>
-      <Frame kicker="Gestion de projet" title="Planning réel" source="historique git, PR GitHub">
+      <Frame kicker="Gestion de projet" title="Planning réel">
         <Timeline />
       </Frame>
     </Slide>

@@ -24,7 +24,7 @@ ORATEUR : Alexandre · 1:30 (cumul 8:00)
 • [clic] Syncadia : beaucoup de fonctionnalités (import CSV, export PDF, alternances) et des tests, mais une interface difficile à comprendre et des rôles complètement figés.
 SOURCES : Comparatif technique des projets.pdf (colonne « Les fonctionnalités », « Ergonomie/IHM »), précision de l'équipe sur gest-iut (100 % IA, aucune mise en prod).
 `}>
-      <Frame kicker="Pistes envisagées" title="Trois projets candidats" source="comparatif technique (PDF)">
+      <Frame kicker="Pistes envisagées" title="Trois projets candidats">
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 22 }}>
           {CANDIDATS.map(([k, items, db]) => (
             <Fragment key={k} as="div" className="card" animation="fade-up">
@@ -54,7 +54,7 @@ On a passé les trois projets aux mêmes outils.
 • [clic] Les tests : c'est le point faible d'IUT-Xpress, qui n'en avait aucun. Syncadia avait 59 tests, dont 5 en échec, pour 33 % de couverture. On y revient juste après.
 SOURCES : Comparatif technique des projets.pdf, colonnes Sécurité, Les tests, QdC. Pour gest-iut, « 32 high (ou pire) » inclut les 2 Blocker.
 `}>
-      <Frame kicker="Pistes envisagées · comparatif technique" title="Les mêmes outils pour les trois projets" source="comparatif technique (PDF) — SonarQube, OWASP ZAP">
+      <Frame kicker="Pistes envisagées · comparatif technique" title="Les mêmes outils pour les trois projets">
         <Bars />
       </Frame>
     </Slide>
@@ -74,7 +74,7 @@ GRILLE (notes/plan.md) :
 Fonctionnalités 4/3/3 · Ergonomie 3/4/1 · Sécurité ZAP 4/4/2 · Tests 0/0/2 · Qualité Sonar 3/2/1 · Mise en prod 3/0/2 (ordre : IUT-Xpress / gest-iut / Syncadia).
 La BDD n'est pas notée : le comparatif ne juge le modèle que pour IUT-Xpress (MariaDB, MCD complet).
 `}>
-      <Frame kicker="Pistes envisagées · synthèse" title="Six critères, notés sur 5" source="notes de l'équipe à partir du comparatif">
+      <Frame kicker="Pistes envisagées · synthèse" title="Six critères, notés sur 5">
         <Radar />
       </Frame>
     </Slide>
